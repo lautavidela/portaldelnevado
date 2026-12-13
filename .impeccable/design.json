@@ -1,0 +1,348 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T22:42:15.079Z",
+  "title": "Portal del Nevado · Etapa 1",
+  "extensions": {
+    "colorMeta": {
+      "pine": {
+        "role": "primary",
+        "displayName": "Verde pino",
+        "tonalRamp": [
+          "oklch(15% 0.0125 164.79)",
+          "oklch(26% 0.0228 164.79)",
+          "oklch(38% 0.0332 164.79)",
+          "oklch(49% 0.0368 164.79)",
+          "oklch(60% 0.0357 164.79)",
+          "oklch(72% 0.0302 164.79)",
+          "oklch(83% 0.0203 164.79)",
+          "oklch(95% 0.0077 164.79)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Papel crema",
+        "tonalRamp": [
+          "oklch(15% 0.0052 90.24)",
+          "oklch(26% 0.0094 90.24)",
+          "oklch(38% 0.0137 90.24)",
+          "oklch(49% 0.0152 90.24)",
+          "oklch(60% 0.0147 90.24)",
+          "oklch(72% 0.0125 90.24)",
+          "oklch(83% 0.0084 90.24)",
+          "oklch(95% 0.0032 90.24)"
+        ]
+      },
+      "sky": {
+        "role": "neutral",
+        "displayName": "Azul de atardecer",
+        "tonalRamp": [
+          "oklch(15% 0.0133 239.34)",
+          "oklch(26% 0.0243 239.34)",
+          "oklch(38% 0.0353 239.34)",
+          "oklch(49% 0.0392 239.34)",
+          "oklch(60% 0.0381 239.34)",
+          "oklch(72% 0.0322 239.34)",
+          "oklch(83% 0.0216 239.34)",
+          "oklch(95% 0.0082 239.34)"
+        ]
+      },
+      "ivory": {
+        "role": "neutral",
+        "displayName": "Marfil",
+        "tonalRamp": [
+          "oklch(15% 0.0042 91.51)",
+          "oklch(26% 0.0076 91.51)",
+          "oklch(38% 0.0110 91.51)",
+          "oklch(49% 0.0123 91.51)",
+          "oklch(60% 0.0119 91.51)",
+          "oklch(72% 0.0101 91.51)",
+          "oklch(83% 0.0067 91.51)",
+          "oklch(95% 0.0026 91.51)"
+        ]
+      },
+      "action-ink": {
+        "role": "neutral",
+        "displayName": "Verde profundo",
+        "tonalRamp": [
+          "oklch(15% 0.0094 184.23)",
+          "oklch(26% 0.0172 184.23)",
+          "oklch(38% 0.0249 184.23)",
+          "oklch(49% 0.0277 184.23)",
+          "oklch(60% 0.0269 184.23)",
+          "oklch(72% 0.0227 184.23)",
+          "oklch(83% 0.0152 184.23)",
+          "oklch(95% 0.0058 184.23)"
+        ]
+      },
+      "moss": {
+        "role": "secondary",
+        "displayName": "Verde musgo",
+        "tonalRamp": [
+          "oklch(15% 0.0215 132.70)",
+          "oklch(26% 0.0392 132.70)",
+          "oklch(38% 0.0569 132.70)",
+          "oklch(49% 0.0632 132.70)",
+          "oklch(60% 0.0613 132.70)",
+          "oklch(72% 0.0518 132.70)",
+          "oklch(83% 0.0348 132.70)",
+          "oklch(95% 0.0133 132.70)"
+        ]
+      },
+      "wood": {
+        "role": "neutral",
+        "displayName": "Madera oscura",
+        "tonalRamp": [
+          "oklch(15% 0.0140 29.32)",
+          "oklch(26% 0.0255 29.32)",
+          "oklch(38% 0.0370 29.32)",
+          "oklch(49% 0.0411 29.32)",
+          "oklch(60% 0.0398 29.32)",
+          "oklch(72% 0.0337 29.32)",
+          "oklch(83% 0.0226 29.32)",
+          "oklch(95% 0.0086 29.32)"
+        ]
+      },
+      "linen": {
+        "role": "neutral",
+        "displayName": "Lino",
+        "tonalRamp": [
+          "oklch(15% 0.0080 79.75)",
+          "oklch(26% 0.0147 79.75)",
+          "oklch(38% 0.0213 79.75)",
+          "oklch(49% 0.0237 79.75)",
+          "oklch(60% 0.0230 79.75)",
+          "oklch(72% 0.0194 79.75)",
+          "oklch(83% 0.0130 79.75)",
+          "oklch(95% 0.0050 79.75)"
+        ]
+      },
+      "sand": {
+        "role": "secondary",
+        "displayName": "Arena",
+        "tonalRamp": [
+          "oklch(15% 0.0145 70.67)",
+          "oklch(26% 0.0265 70.67)",
+          "oklch(38% 0.0384 70.67)",
+          "oklch(49% 0.0427 70.67)",
+          "oklch(60% 0.0414 70.67)",
+          "oklch(72% 0.0350 70.67)",
+          "oklch(83% 0.0235 70.67)",
+          "oklch(95% 0.0090 70.67)"
+        ]
+      },
+      "cacao": {
+        "role": "neutral",
+        "displayName": "Cacao",
+        "tonalRamp": [
+          "oklch(15% 0.0164 28.11)",
+          "oklch(26% 0.0299 28.11)",
+          "oklch(38% 0.0434 28.11)",
+          "oklch(49% 0.0482 28.11)",
+          "oklch(60% 0.0468 28.11)",
+          "oklch(72% 0.0395 28.11)",
+          "oklch(83% 0.0265 28.11)",
+          "oklch(95% 0.0101 28.11)"
+        ]
+      },
+      "peach": {
+        "role": "secondary",
+        "displayName": "Durazno",
+        "tonalRamp": [
+          "oklch(15% 0.0211 68.48)",
+          "oklch(26% 0.0386 68.48)",
+          "oklch(38% 0.0560 68.48)",
+          "oklch(49% 0.0622 68.48)",
+          "oklch(60% 0.0603 68.48)",
+          "oklch(72% 0.0510 68.48)",
+          "oklch(83% 0.0342 68.48)",
+          "oklch(95% 0.0131 68.48)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display-domos": {
+        "displayName": "Domos",
+        "purpose": "Nombre sobre el cielo en la primera portada."
+      },
+      "display-experiencia": {
+        "displayName": "Experiencia",
+        "purpose": "Titular entre las ventanas del parque."
+      },
+      "display-eventos": {
+        "displayName": "Eventos",
+        "purpose": "Primera línea de la invitación."
+      },
+      "script": {
+        "displayName": "Caligrafía",
+        "purpose": "Segunda línea de la invitación."
+      },
+      "body": {
+        "displayName": "Texto",
+        "purpose": "Descripciones y datos del complejo."
+      },
+      "label": {
+        "displayName": "Navegación",
+        "purpose": "Enlaces del menú y consulta superior."
+      },
+      "button": {
+        "displayName": "Acción principal",
+        "purpose": "Botones de recorrido y consulta en la galería."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.22, 1, .36, 1)",
+        "purpose": "Curva de entrada y respuesta al puntero."
+      },
+      {
+        "name": "m-in",
+        "value": "150ms",
+        "purpose": "Cambio de color al pasar el puntero."
+      },
+      {
+        "name": "m-out",
+        "value": "120ms",
+        "purpose": "Vuelta al color de reposo."
+      },
+      {
+        "name": "m-press",
+        "value": "90ms",
+        "purpose": "Respuesta al presionar el botón."
+      },
+      {
+        "name": "m-image",
+        "value": "600ms",
+        "purpose": "Acercamiento dentro del recorte."
+      },
+      {
+        "name": "reveal",
+        "value": "380ms",
+        "purpose": "Apertura de la galería y del menú."
+      },
+      {
+        "name": "depth",
+        "value": "1.1s",
+        "purpose": "Desplazamiento del fondo con el mouse."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "1000px"
+      },
+      {
+        "name": "menu",
+        "value": "880px"
+      },
+      {
+        "name": "gallery",
+        "value": "740px"
+      },
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "date-label",
+        "value": "380px"
+      },
+      {
+        "name": "narrow",
+        "value": "365px"
+      },
+      {
+        "name": "max-height-portrait",
+        "value": "690px"
+      },
+      {
+        "name": "max-height-landscape",
+        "value": "670px"
+      },
+      {
+        "name": "max-height-landscape-small",
+        "value": "490px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Conocé los domos",
+      "kind": "button",
+      "refersTo": "button-domos",
+      "description": "Abre la galería en el interior del domo.",
+      "html": "<div class=\"ds-sample-domos\"><button type=\"button\" class=\"ds-domos\">Conocé los domos <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h17m-7-7 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-sample-domos{padding:16px;background:#344b5b}.ds-domos{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:54px;padding:0 27px;gap:22px;border:0;border-radius:99px;color:#172c29;background:var(--paper,#f6f2e7);font:500 16px/1.5 var(--font-text,\"Work Sans\",system-ui,sans-serif);letter-spacing:-.025em;transition:background-color 120ms var(--ease,cubic-bezier(.22,1,.36,1)),color 120ms var(--ease,cubic-bezier(.22,1,.36,1)),transform 90ms var(--ease,cubic-bezier(.22,1,.36,1))}.ds-domos svg{transition:translate .35s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-domos:focus-visible{outline:2px solid currentColor;outline-offset:5px;outline-color:#fffcf3}@media(hover:hover) and (pointer:fine){.ds-domos:hover{background:color-mix(in oklab,var(--paper,#f6f2e7) 84%,#344b5b);color:#172c29;transform:translateY(-1px);transition-duration:150ms,150ms,90ms}.ds-domos:hover svg{translate:4px 0}}.ds-domos:active{transform:translateY(1px) scale(.985)}@media(prefers-reduced-motion:reduce){.ds-domos,.ds-domos svg{transition:none!important;translate:none!important;transform:none!important}}"
+    },
+    {
+      "name": "Recorré el complejo",
+      "kind": "button",
+      "refersTo": "button-experiencia",
+      "description": "El recorrido empieza en la piscina.",
+      "html": "<div class=\"ds-sample-experiencia\"><button type=\"button\" class=\"ds-experiencia\">Recorré el complejo <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h17m-7-7 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-sample-experiencia{padding:16px;background:var(--paper,#f6f2e7)}.ds-experiencia{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:54px;padding:0 27px;gap:22px;border:0;border-radius:99px;color:var(--paper,#f6f2e7);background:var(--pine,#243d32);font:500 16px/1.5 var(--font-text,\"Work Sans\",system-ui,sans-serif);letter-spacing:-.025em;transition:background-color 120ms var(--ease,cubic-bezier(.22,1,.36,1)),color 120ms var(--ease,cubic-bezier(.22,1,.36,1)),transform 90ms var(--ease,cubic-bezier(.22,1,.36,1))}.ds-experiencia svg{transition:translate .35s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-experiencia:focus-visible{outline:2px solid currentColor;outline-offset:5px;outline-color:var(--pine,#243d32)}@media(hover:hover) and (pointer:fine){.ds-experiencia:hover{background:color-mix(in oklab,var(--pine,#243d32) 84%,var(--paper,#f6f2e7));color:var(--paper,#f6f2e7);transform:translateY(-1px);transition-duration:150ms,150ms,90ms}.ds-experiencia:hover svg{translate:4px 0}}.ds-experiencia:active{transform:translateY(1px) scale(.985)}@media(prefers-reduced-motion:reduce){.ds-experiencia,.ds-experiencia svg{transition:none!important;translate:none!important;transform:none!important}}"
+    },
+    {
+      "name": "Conocé el salón",
+      "kind": "button",
+      "refersTo": "button-eventos",
+      "description": "Abre la vista general del salón.",
+      "html": "<div class=\"ds-sample-eventos\"><button type=\"button\" class=\"ds-eventos\">Conocé el salón <svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h17m-7-7 7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-sample-eventos{padding:16px;background:#3c221e}.ds-eventos{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:54px;padding:0 27px;gap:22px;border:0;border-radius:99px;color:#432420;background:#f9e2c8;font:500 16px/1.5 var(--font-text,\"Work Sans\",system-ui,sans-serif);letter-spacing:-.025em;transition:background-color 120ms var(--ease,cubic-bezier(.22,1,.36,1)),color 120ms var(--ease,cubic-bezier(.22,1,.36,1)),transform 90ms var(--ease,cubic-bezier(.22,1,.36,1))}.ds-eventos svg{transition:translate .35s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-eventos:focus-visible{outline:2px solid currentColor;outline-offset:5px;outline-color:#fff5e5}@media(hover:hover) and (pointer:fine){.ds-eventos:hover{background:color-mix(in oklab,#f9e2c8 84%,#3c221e);color:#432420;transform:translateY(-1px);transition-duration:150ms,150ms,90ms}.ds-eventos:hover svg{translate:4px 0}}.ds-eventos:active{transform:translateY(1px) scale(.985)}@media(prefers-reduced-motion:reduce){.ds-eventos,.ds-eventos svg{transition:none!important;translate:none!important;transform:none!important}}"
+    },
+    {
+      "name": "Reservar",
+      "kind": "button",
+      "refersTo": "button-contact",
+      "description": "Abre la consulta por WhatsApp desde la cabecera de Experiencia.",
+      "html": "<div class=\"ds-sample-contact\"><button type=\"button\" class=\"ds-contact\">Reservar <svg width=\"17\" height=\"17\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></button></div>",
+      "css": ".ds-sample-contact{padding:16px;background:var(--paper,#f6f2e7)}.ds-contact{display:inline-flex;align-items:center;justify-content:center;cursor:pointer;min-height:46px;padding:0 22px;gap:16px;border:1px solid #243d3266;border-radius:99px;color:var(--pine,#243d32);background:transparent;font:500 15px/1.5 var(--font-text,\"Work Sans\",system-ui,sans-serif);letter-spacing:-.025em;transition:background-color 120ms var(--ease,cubic-bezier(.22,1,.36,1)),color 120ms var(--ease,cubic-bezier(.22,1,.36,1)),transform 90ms var(--ease,cubic-bezier(.22,1,.36,1))}.ds-contact svg{transition:translate .35s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-contact:focus-visible{outline:2px solid currentColor;outline-offset:5px;outline-color:var(--pine,#243d32)}@media(hover:hover) and (pointer:fine){.ds-contact:hover{background:var(--pine,#243d32);color:var(--paper,#f6f2e7);transform:translateY(-1px);transition-duration:150ms,150ms,90ms}.ds-contact:hover svg{translate:2px -2px}}.ds-contact:active{transform:translateY(1px) scale(.985)}@media(prefers-reduced-motion:reduce){.ds-contact,.ds-contact svg{transition:none!important;translate:none!important;transform:none!important}}"
+    },
+    {
+      "name": "Navegación principal",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "El subrayado indica la propuesta actual.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Principal\"><a href=\"index.html\">Domos</a><a href=\"experiencia.html\" aria-current=\"page\">Experiencia</a><a href=\"eventos.html\">Eventos</a><button type=\"button\" aria-haspopup=\"dialog\">Galería</button></nav>",
+      "css": ".ds-nav{display:flex;flex-wrap:wrap;gap:clamp(26px,3.1vw,62px);color:var(--pine,#243d32);background:var(--paper,#f6f2e7);padding:16px}.ds-nav :is(a,button){position:relative;display:inline-flex;align-items:center;min-height:44px;padding:0;background:none;border:0;cursor:pointer;text-decoration:none;color:inherit;font:500 15px/1.5 var(--font-text,\"Work Sans\",system-ui,sans-serif);letter-spacing:-.025em}.ds-nav :is(a,button)::after{content:\"\";position:absolute;inset:auto 0 5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .35s var(--ease,cubic-bezier(.22,1,.36,1))}.ds-nav :is([aria-current],a:hover,button:hover,:focus-visible)::after{transform:scaleX(1);transform-origin:left}.ds-nav :focus-visible{outline:2px solid currentColor;outline-offset:5px}@media(prefers-reduced-motion:reduce){.ds-nav :is(a,button)::after{transition:none}}"
+    },
+    {
+      "name": "Comparar propuestas",
+      "kind": "nav",
+      "refersTo": "compare",
+      "description": "Las flechas cambian de portada y el indicador avanza en tercios.",
+      "html": "<nav class=\"ds-compare\" aria-label=\"Comparar propuestas\"><span aria-label=\"Propuesta 2 de 3\">02<i></i>03</span><a href=\"index.html\" rel=\"prev\" aria-label=\"Propuesta anterior\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h17m-7-7 7 7-7 7\"/></svg></a><a href=\"eventos.html\" rel=\"next\" aria-label=\"Propuesta siguiente\"><svg width=\"23\" height=\"23\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12h17m-7-7 7 7-7 7\"/></svg></a></nav>",
+      "css": ".ds-compare{display:flex;gap:12px;align-items:center;color:var(--pine,#243d32);background:var(--paper,#f6f2e7);padding:16px}.ds-compare span{display:flex;align-items:center;gap:16px;margin-right:20px;font:400 14px/1.5 var(--font-text,\"Work Sans\",system-ui,sans-serif);font-variant-numeric:tabular-nums}.ds-compare i{display:flex;align-items:center;width:clamp(70px,7.6vw,144px);height:1px;background:#243d3266}.ds-compare i::before{content:\"\";width:calc(100% * 2 / 3);height:2px;background:currentColor}.ds-compare a{display:inline-flex;align-items:center;justify-content:center;width:50px;height:50px;border:1px solid #243d3266;border-radius:99px;color:inherit;transition:transform .28s var(--ease,cubic-bezier(.22,1,.36,1)),background-color .25s ease,color .25s ease}.ds-compare [rel=prev] svg{transform:rotate(180deg)}.ds-compare a:focus-visible{outline:2px solid currentColor;outline-offset:5px}@media(hover:hover) and (pointer:fine){.ds-compare a:hover{color:var(--paper,#f6f2e7);background:var(--pine,#243d32);transform:translateY(-2px)}}.ds-compare a:active{transform:scale(.93)}@media(prefers-reduced-motion:reduce){.ds-compare a{transform:none!important;transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Refugio natural contemporáneo",
+    "overview": "En General Alvear, una misma estadía puede empezar en la piscina y terminar con un brindis en el salón. Cada portada presenta el alojamiento y las celebraciones desde un punto de vista distinto.\n\nLa etapa 1 compara tres alternativas. El águila, la navegación y los controles mantienen su lugar para que se pueda evaluar el efecto del encuadre y la tipografía. La elección de la identidad definitiva sigue abierta.",
+    "keyCharacteristics": [
+      "Domos sitúa el nombre en el cielo y deja el parque a la vista.",
+      "Experiencia enmarca la piscina, el interior y el jacuzzi sobre papel crema.",
+      "Eventos combina la luz de la mesa preparada con la caligrafía de una invitación."
+    ],
+    "rules": [
+      {
+        "name": "Contraste con el fondo",
+        "body": "Usá el águila y los textos en tonos claros sobre las escenas oscuras y en verde pino sobre el papel.",
+        "section": "colors"
+      },
+      {
+        "name": "Énfasis en el título",
+        "body": "Reservá la cursiva o la caligrafía para un solo fragmento del título. Conservá Work Sans en las acciones.",
+        "section": "typography"
+      }
+    ],
+    "dos": [
+      "Conservá el águila de alas extendidas junto al nombre del complejo.",
+      "Mantené visibles la consulta y el acceso a las tres propuestas en el celular."
+    ],
+    "donts": [
+      "No presentes las escenas recreadas con IA ni el águila redibujada como material oficial sin validarlas con el complejo.",
+      "No uses la caligrafía de Eventos para instrucciones ni datos de contacto."
+    ]
+  }
+}
