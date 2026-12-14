@@ -1,0 +1,11 @@
+{
+  "name": "portaldelnevado",
+  "compatibility_date": "2026-12-08",
+  "build": {
+    "command": "node build.mjs --cloudflare",
+    "watch_dir": ["src", "assets"]
+  },
+  "assets": {
+    "directory": "./dist"
+  }
+}

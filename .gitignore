@@ -1,5 +1,7 @@
 .taste-skill/
 .impeccable/review/
 node_modules/
+/dist/
+/.wrangler/
 Thumbs.db
 .DS_Store

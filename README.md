@@ -8,6 +8,12 @@ Descomprimí la carpeta completa y abrí [index.html](index.html). Podés entrar
 
 Los enlaces funcionan al abrir los HTML desde el disco y bajo un servidor estático que resuelva `index.html` en cada carpeta. En HTTP, las rutas son `/`, `/reservar/` y `/eventos/`. Para una prueba local, ejecutá desde la raíz, si disponés de Python 3, `python -m http.server 8000 --bind 127.0.0.1` y abrí [localhost](http://127.0.0.1:8000/). No hace falta configurar un dominio.
 
+## Cloudflare Workers
+
+El archivo [wrangler.jsonc](wrangler.jsonc) configura el Worker `portaldelnevado`. Wrangler ejecuta `node build.mjs --cloudflare` y toma los archivos públicos de `dist/`. Esa carpeta se genera en cada compilación y queda fuera de Git. Los ZIP, las portadas archivadas, las pruebas y la documentación quedan fuera de la salida pública.
+
+Para verificar el paquete sin publicarlo, ejecutá `npx wrangler deploy --dry-run` desde la raíz. En Workers Builds, usá la raíz del repositorio y conservá `npx wrangler deploy` como comando de despliegue. El campo de compilación separado puede quedar vacío. Si la rama está conectada al despliegue automático, un push puede publicar el sitio. Revisá el acceso y los permisos de uso antes de hacerlo.
+
 ## Recorrido para una presentación
 
 1. En la primera pantalla, usá las flechas o deslizá para recorrer el parque, la piscina y el salón.
