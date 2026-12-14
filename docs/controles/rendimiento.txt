@@ -1,0 +1,57 @@
+
+perf index.html @ 1440px
+  PASS  host CPU load (before/after)               11/13 %        
+  WARN  total transfer                             2479.7 KiB     html 27K  css 21.8K  js 14.1K  font 95.2K  img 2293.7K  other 27.9K
+  PASS  requests                                   29             20 by load
+  WARN  images bytes                               2293.7 KiB     13 files
+  PASS  largest image                              299.4 KiB      fotos/escape.webp
+  PASS  JS parsed                                  33 KiB         5 files, 14.1K gz
+  PASS  CSS                                        21.8 KiB       5 files
+  PASS  font families                              2              Work Sans, Cormorant Garamond
+  PASS  font files                                 3              95.2K
+  PASS  font bytes                                 95.2 KiB       
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              1 marked lazy in the page source, set eager by system.js once the page has loaded
+  WARN  above-fold image set lazy                  1              escape.webp
+  WARN  oversized images (natural > 2.2x shown)    3              ceremonia-web.webp 1536px for 608; jacuzzi-web.webp 691px for 309; ceremonia-web.webp 1536px for 419
+  WARN  upscaled images (natural < 0.75x shown)    1              interior-web.webp 1122px for 1670
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 1              runs 1, , max 94ms
+  PASS  blocking time                              44 ms          runs 1,  ms; at load 44ms
+  PASS  FCP (CPU, relative)                        260 ms         
+  PASS  LCP (CPU, relative)                        260 ms         img.hero__bg
+  PASS  layout shift                               0.000          at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                13.8 screens   DOM 516 nodes
+
+perf index.html @ 390px
+  PASS  host CPU load (before/after)               11/13 %        
+  WARN  total transfer                             2310.5 KiB     html 27K  css 21.8K  js 14.1K  font 95.2K  img 2125.4K  other 27K
+  PASS  requests                                   28             19 by load
+  WARN  images bytes                               2125.4 KiB     13 files
+  PASS  largest image                              299.4 KiB      fotos/escape.webp
+  PASS  JS parsed                                  33 KiB         5 files, 14.1K gz
+  PASS  CSS                                        21.8 KiB       5 files
+  PASS  font families                              2              Work Sans, Cormorant Garamond
+  PASS  font files                                 3              95.2K
+  PASS  font bytes                                 95.2 KiB       
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              1 marked lazy in the page source, set eager by system.js once the page has loaded
+  WARN  above-fold image set lazy                  1              escape.webp
+  FAIL  oversized images (natural > 2.2x shown)    12             escape.webp 1586px for 390; escape.webp 1586px for 346; puerta-web.webp 1672px for 390
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 1, , max 0ms
+  PASS  blocking time                              0 ms           runs 1,  ms; at load 0ms
+  PASS  FCP (CPU, relative)                        176 ms         
+  PASS  LCP (CPU, relative)                        176 ms         img.hero__bg
+  PASS  layout shift                               0.000          at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                13.6 screens   DOM 516 nodes
+
+SUMMARY index.html: 1 FAIL, 8 WARN  -> FAIL

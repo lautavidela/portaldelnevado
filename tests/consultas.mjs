@@ -1,0 +1,96 @@
+import assert from 'node:assert/strict'
+import test from 'node:test'
+import {readFileSync,existsSync} from 'node:fs'
+import {resolve,dirname} from 'node:path'
+import {place, gallery, events, routes} from '../src/content.mjs'
+import api from '../assets/consulta.js'
+const {todayIn, nights, dateError, monthAt, addDays, toWhatsApp} = api
+
+test('medianoche en Mendoza',()=>{
+  assert.equal(todayIn(place.zone,new Date('2027-01-01T02:59:59Z')),'2026-12-31')
+  assert.equal(todayIn(place.zone,new Date('2027-01-01T03:00:00Z')),'2027-01-01')
+})
+test('estadías y cambios de mes y año',()=>{
+  for(const [start,end,n] of [
+    ['2027-01-15','2027-01-18',3], ['2027-01-31','2027-02-02',2],
+    ['2026-12-30','2027-01-02',3], ['2028-02-28','2028-03-01',2],
+  ]){
+    assert.equal(nights(start,end),n)
+    assert.equal(addDays(start,n),end)
+    assert.equal(dateError(start,start,end),'')
+    assert.ok(dateError(end,start,end))
+    assert.ok(dateError(start,start,start))
+    assert.ok(dateError(start,end,start))
+    assert.ok(dateError(start,start,''))
+  }
+  assert.equal(monthAt('2027-12-31',1),'2028-01-01')
+})
+function message(data){
+  const link = new URL(toWhatsApp(place.whatsapp,place.name,data))
+  assert.equal(link.origin+link.pathname,place.whatsapp)
+  assert.equal(link.searchParams.size,1)
+  assert.equal(link.hash,'')
+  return link.searchParams.get('text')
+}
+test('borrador sin campos opcionales vacíos y con caracteres especiales',()=>{
+  const d={arrival:'2027-01-15',departure:'2027-01-18',adults:'2',children:'0',notes:'¿Pileta & jacuzzi? 100% + #1\nOtra línea'}
+  const text=message(d)
+  assert.match(text,/Noches: 3/)
+  assert.doesNotMatch(text,/Menores|Domos solicitados|nombre es|undefined/)
+  assert.ok(text.includes(d.notes))
+  const full=message({...d,children:'1',domes:'2',person:'José Ñ.'})
+  for(const piece of ['Menores: 1','Domos solicitados: 2','José Ñ.','15/01/2027','18/01/2027']) assert.ok(full.includes(piece))
+})
+test('eventos con y sin fecha',()=>{
+  for(const [,,type] of events){
+    const d={type,guests:'75'}
+    assert.ok(message(d).includes(type))
+    assert.doesNotMatch(message(d),/Fecha|undefined|Observaciones/)
+    assert.match(message({...d,date:'2027-01-15'}),/15\/01\/2027/)
+  }
+})
+test('las rutas finales, las anclas y los recursos se resuelven localmente',()=>{
+  for(const {src} of Object.values(gallery)) assert.ok(existsSync(src),src)
+  for(const file of Object.values(routes)){
+    const html=readFileSync(file,'utf8')
+    assert.match(html,/name="robots" content="noindex,nofollow"/)
+    for(const [,raw] of html.matchAll(/(?:href|src)="([^"]*)"/g)){
+      if(/^https?:|^tel:/.test(raw)) continue
+      const [ref,id]=raw.split('#')
+      const target=ref?resolve(dirname(file),ref.split('?')[0]):file
+      assert.ok(existsSync(target),file+' → '+target)
+      if(id) assert.ok(readFileSync(target,'utf8').includes('id="'+id+'"'),raw)
+    }
+    for(const [,list] of html.matchAll(/srcset="([^"]+)"/g)){
+      for(const entry of list.split(', ')) assert.ok(existsSync(resolve(dirname(file),entry.split(' ')[0])))
+    }
+  }
+})
+
+test('las copias locales de los módulos para disco coinciden con las fuentes',()=>{
+  const html=readFileSync(routes.home,'utf8')
+  const modules=[...html.matchAll(/data:text\/javascript;base64,([A-Za-z0-9+/=]+)/g)]
+  assert.equal(modules.length,3)
+  const names=['lib','word-highlight/moment','photo-chapters/moment']
+  for(const [i,name] of names.entries()){
+    assert.deepEqual(Buffer.from(modules[i][1],'base64'),readFileSync('assets/moments/'+name+'.js'))
+  }
+})
+test('el catálogo, las vistas ampliadas y los selectores están completos',()=>{
+  const html=readFileSync(routes.home,'utf8')
+  const data=JSON.parse(html.match(/id="catalog">([^<]+)<\/script>/)[1])
+  assert.equal(data.slides.length,3)
+  assert.equal(data.events.length,7)
+  assert.equal(data.spaces.length,4)
+  assert.equal(Object.keys(data.gallery).length,15)
+  for(const [id,entry] of Object.entries(data.gallery)){
+    assert.ok(existsSync(entry.full))
+    assert.ok(existsSync('assets/escenas/'+id+'-sm.webp'))
+    assert.ok(html.includes('data-key="'+id+'"'))
+  }
+  const booking=readFileSync(routes.event,'utf8')
+  for(const [id] of events){
+    assert.ok(booking.includes('value="'+id+'"'))
+    assert.ok(html.includes('data-event="'+id+'"'))
+  }
+})

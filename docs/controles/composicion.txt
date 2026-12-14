@@ -1,0 +1,225 @@
+
+1440x900  lines x 73.4 and 1366.5, nav 0px, one screen 900px
+  hero 900 tall; h1 139.68px/0.99, 1 lines, 847x138 at 296,225; lead 21.312/31.5418, 1 lines, 847 wide; buttons 1 x 54; visual -
+  stress: place h1 at 48 of 48 characters takes 2 lines, hero 900 tall
+  section section.hero.hero--place section.hero.hero--place "Portal de y     0  h   900  content 900
+  section section.section.statement section.section.statement "Un luga y   900  h   900  content 643
+  section #domos section.section.paper "Dormí diferente ExteriorInteri y  1800  h   985  content 783
+  section #recorrido section.section.crossing "Entrá al domo Entrá al  y  2785  h   824  content 824
+  section #experiencia section.section.paper "El placer de no hacer na y  3609  h  2700  content 2700
+  section #eventos section.section.banquet "Momentos que quedan para s y  6309  h   900  content 900
+  section #celebraciones section.section.paper "Cada celebración tiene y  7209  h   971  content 712
+  section #galeria section.section.paper "Descubrí nuestro refugio Ver y  8180  h  2234  content 2012
+  section section.section.choice section.section.choice "Tu próxima es y 10414  h   824  content 750
+  section #encontranos section.section.farewell "Nos vemos en Portal d y 11238  h   761  content 502
+  edge-right       section.section.statement div.portrait.grove: ends at x 345; the right line is 1366.5
+  edge-left        section.section.statement div.invitation "Un lugar para desconectar Ab: starts at x 390.2; the lines are 73.4 and the column starts
+  edge-left        section.section.statement h2 "Un lugar para desconectar": starts at x 390.2; the lines are 73.4 and the column starts
+  edge-left        section.section.statement p.mo-wh__text "Abrí las cortinas del domo. H: starts at x 531.7; the lines are 73.4 and the column starts
+  edge-left        section.section.statement div.portrait.table: starts at x 1146.7; the lines are 73.4 and the column starts
+  edge-right       #domos figure.room: ends at x 862.2; the right line is 1366.5
+  edge-left        #domos h3 "La geometría del domo": starts at x 937.1; the lines are 73.4 and the column starts
+  edge-left        #domos p "Los senderos cruzan el césped ha": starts at x 937.1; the lines are 73.4 and the column starts
+  edge-left        #domos dl "En el domoCama matrimonial · Coc": starts at x 937.1; the lines are 73.4 and the column starts
+  edge-right       #eventos svg: ends at x 167.4; the right line is 1366.5
+  edge-left        #celebraciones div "¿Imaginás la ceremonia en el par": starts at x 758.8; the lines are 73.4 and the column starts
+  edge-left        #celebraciones figure: starts at x 758.8; the lines are 73.4 and the column starts
+  edge-left        #celebraciones p "¿Imaginás la ceremonia en el par": starts at x 758.8; the lines are 73.4 and the column starts
+  edge-left        footer nav "DomosExperienciaEventosGalería": starts at x 486.5; the lines are 73.4 and the column starts
+  edge-left        footer div "Consultar estadía Consultar even": starts at x 798; the lines are 73.4 and the column starts
+  edge-left        footer address "Alem Norte 1420General Alvear, M": starts at x 1109.5; the lines are 73.4 and the column starts
+  one-sided        #domos section.section.paper "Dormí diferente ExteriorInterior": its visuals end at x 862.2, short of the right line 1366.5
+  screen-height    #domos section.section.paper "Dormí diferente ExteriorInterior": 985px, 1.09 screens; a section is exactly one or two (--h)
+  screen-short     #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": 824px tall; one screen under the nav is 900px
+  screen-height    #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": 824px, 0.92 screens; a section is exactly one or two (--h)
+  neighbour-ground #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": framed, 76px of #experiencia section.section.paper "El placer de no hacer nadaConsul"'s ground shows
+  screen-height    #celebraciones section.section.paper "Cada celebración tiene su lugar : 971px, 1.08 screens; a section is exactly one or two (--h)
+  screen-height    #galeria section.section.paper "Descubrí nuestro refugio Ver Ins": 2234px, 2.48 screens; a section is exactly one or two (--h)
+  screen-short     section.section.choice section.section.choice "Tu próxima escapada emp: 824px tall; one screen under the nav is 900px
+  screen-height    section.section.choice section.section.choice "Tu próxima escapada emp: 824px, 0.92 screens; a section is exactly one or two (--h)
+  neighbour-ground section.section.choice section.section.choice "Tu próxima escapada emp: framed, 76px of #encontranos section.section.farewell "Nos vemos en Portal del Nevado A"'s ground shows
+  screen-short     #encontranos section.section.farewell "Nos vemos en Portal del Nevado : 761px tall; one screen under the nav is 900px
+  screen-height    #encontranos section.section.farewell "Nos vemos en Portal del Nevado : 761px, 0.85 screens; a section is exactly one or two (--h)
+  neighbour        #encontranos section.section.farewell "Nos vemos en Portal del Nevado : framed, 139px of the footer shows
+
+1024x768  lines x 52.2 and 971.8, nav 0px, one screen 768px
+  hero 768 tall; h1 99.328px/0.99, 1 lines, 602x98 at 211,192; lead 18/26.64, 1 lines, 602 wide; buttons 1 x 54; visual -
+  stress: place h1 at 48 of 48 characters takes 2 lines, hero 768 tall
+  section section.hero.hero--place section.hero.hero--place "Portal de y     0  h   768  content 768
+  section section.section.statement section.section.statement "Un luga y   768  h   768  content 481
+  section #domos section.section.paper "Dormí diferente ExteriorInteri y  1536  h   764  content 620
+  section #recorrido section.section.crossing "Entrá al domo Entrá al  y  2300  h   692  content 692
+  section #experiencia section.section.paper "El placer de no hacer na y  2992  h  2304  content 2304
+  section #eventos section.section.banquet "Momentos que quedan para s y  5296  h   768  content 768
+  section #celebraciones section.section.paper "Cada celebración tiene y  6064  h   736  content 552
+  section #galeria section.section.paper "Descubrí nuestro refugio Ver y  6800  h  1635  content 1478
+  section section.section.choice section.section.choice "Tu próxima es y  8435  h   692  content 590
+  section #encontranos section.section.farewell "Nos vemos en Portal d y  9127  h   630  content 405
+  edge-right       section.section.statement div.portrait.grove: ends at x 226.9; the right line is 971.8
+  edge-left        section.section.statement div.invitation "Un lugar para desconectar Ab: starts at x 259.1; the lines are 52.2 and the column starts
+  edge-left        section.section.statement h2 "Un lugar para desconectar": starts at x 259.1; the lines are 52.2 and the column starts
+  edge-left        section.section.statement p.mo-wh__text "Abrí las cortinas del domo. H: starts at x 357.5; the lines are 52.2 and the column starts
+  edge-left        section.section.statement div.portrait.table: starts at x 833.8; the lines are 52.2 and the column starts
+  edge-right       #domos figure.room: ends at x 530.4; the right line is 971.8
+  edge-left        #domos h3 "La geometría del domo": starts at x 571.3; the lines are 52.2 and the column starts
+  edge-left        #domos p "Los senderos cruzan el césped ha": starts at x 571.3; the lines are 52.2 and the column starts
+  edge-left        #domos dl "En el domoCama matrimonial · Coc": starts at x 571.3; the lines are 52.2 and the column starts
+  edge-right       #eventos svg: ends at x 146.2; the right line is 971.8
+  edge-left        #celebraciones div "¿Imaginás la ceremonia en el par": starts at x 548.8; the lines are 52.2 and the column starts
+  edge-left        #celebraciones figure: starts at x 548.8; the lines are 52.2 and the column starts
+  edge-left        #celebraciones p "¿Imaginás la ceremonia en el par": starts at x 548.8; the lines are 52.2 and the column starts
+  edge-left        footer nav "DomosExperienciaEventosGalería": starts at x 537.6; the lines are 52.2 and the column starts
+  edge-left        footer address "Alem Norte 1420General Alvear, M": starts at x 537.6; the lines are 52.2 and the column starts
+  one-sided        #domos section.section.paper "Dormí diferente ExteriorInterior": its visuals end at x 530.4, short of the right line 971.8
+  screen-short     #domos section.section.paper "Dormí diferente ExteriorInterior": 764px tall; one screen under the nav is 768px
+  neighbour        #domos section.section.paper "Dormí diferente ExteriorInterior": framed, 4px of #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese" shows
+  screen-short     #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": 692px tall; one screen under the nav is 768px
+  neighbour-ground #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": framed, 76px of #experiencia section.section.paper "El placer de no hacer nadaConsul"'s ground shows
+  screen-short     #celebraciones section.section.paper "Cada celebración tiene su lugar : 736px tall; one screen under the nav is 768px
+  neighbour-ground #celebraciones section.section.paper "Cada celebración tiene su lugar : framed, 32px of #galeria section.section.paper "Descubrí nuestro refugio Ver Ins"'s ground shows
+  screen-height    #galeria section.section.paper "Descubrí nuestro refugio Ver Ins": 1635px, 2.13 screens; a section is exactly one or two (--h)
+  screen-short     section.section.choice section.section.choice "Tu próxima escapada emp: 692px tall; one screen under the nav is 768px
+  neighbour-ground section.section.choice section.section.choice "Tu próxima escapada emp: framed, 76px of #encontranos section.section.farewell "Nos vemos en Portal del Nevado A"'s ground shows
+  screen-short     #encontranos section.section.farewell "Nos vemos en Portal del Nevado : 630px tall; one screen under the nav is 768px
+  neighbour        #encontranos section.section.farewell "Nos vemos en Portal del Nevado : framed, 138px of the footer shows
+
+820x1180  lines x 36.9 and 783.1, nav 0px, one screen 1180px
+  hero 1180 tall; h1 92.66px/0.99, 1 lines, 562x92 at 129,315; lead 18/26.64, 1 lines, 562 wide; buttons 1 x 54; visual -
+  stress: place h1 at 48 of 48 characters takes 3 lines, hero 1180 tall
+  section section.hero.hero--place section.hero.hero--place "Portal de y     0  h  1180  content 1180
+  section section.section.statement section.section.statement "Un luga y  1180  h  1180  content 875
+  section #domos section.section.paper "Dormí diferente ExteriorInteri y  2360  h  1112  content 600
+  section #recorrido section.section.crossing "Entrá al domo Entrá al  y  3472  h  1112  content 1112
+  section #experiencia section.section.paper "El placer de no hacer na y  4584  h  3540  content 3540
+  section #eventos section.section.banquet "Momentos que quedan para s y  8124  h  1180  content 1180
+  section #celebraciones section.section.paper "Cada celebración tiene y  9304  h  1112  content 601
+  section #galeria section.section.paper "Descubrí nuestro refugio Ver y 10416  h  1468  content 1340
+  section section.section.choice section.section.choice "Tu próxima es y 11884  h  1112  content 834
+  section #encontranos section.section.farewell "Nos vemos en Portal d y 12996  h   968  content 377
+  edge-left        section.section.statement div.portrait.grove: starts at x 58; the lines are 36.9 and the column starts
+  edge-right       section.section.statement div.portrait.grove: ends at x 396.5; the right line is 783.1
+  edge-left        section.section.statement div.portrait.table: starts at x 430.5; the lines are 36.9 and the column starts
+  edge-right       section.section.statement div.portrait.table: ends at x 730.2; the right line is 783.1
+  edge-right       #domos figure.room: ends at x 424.9; the right line is 783.1
+  edge-left        #domos h3 "La geometría del domo": starts at x 457.7; the lines are 36.9 and the column starts
+  edge-left        #domos p "Los senderos cruzan el césped ha": starts at x 457.7; the lines are 36.9 and the column starts
+  edge-left        #domos dl "En el domoCama matrimonial · Coc": starts at x 457.7; the lines are 36.9 and the column starts
+  edge-right       #eventos svg: ends at x 130.9; the right line is 783.1
+  edge-left        #celebraciones div "¿Imaginás la ceremonia en el par": starts at x 426.4; the lines are 36.9 and the column starts
+  edge-left        #celebraciones figure: starts at x 426.4; the lines are 36.9 and the column starts
+  edge-left        #celebraciones p "¿Imaginás la ceremonia en el par": starts at x 426.4; the lines are 36.9 and the column starts
+  edge-left        footer nav "DomosExperienciaEventosGalería": starts at x 430.5; the lines are 36.9 and the column starts
+  edge-left        footer address "Alem Norte 1420General Alvear, M": starts at x 430.5; the lines are 36.9 and the column starts
+  one-sided        #domos section.section.paper "Dormí diferente ExteriorInterior": its visuals end at x 424.9, short of the right line 783.1
+  screen-short     #domos section.section.paper "Dormí diferente ExteriorInterior": 1112px tall; one screen under the nav is 1180px
+  neighbour        #domos section.section.paper "Dormí diferente ExteriorInterior": framed, 68px of #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese" shows
+  screen-short     #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": 1112px tall; one screen under the nav is 1180px
+  neighbour-ground #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": framed, 68px of #experiencia section.section.paper "El placer de no hacer nadaConsul"'s ground shows
+  screen-short     #celebraciones section.section.paper "Cada celebración tiene su lugar : 1112px tall; one screen under the nav is 1180px
+  neighbour-ground #celebraciones section.section.paper "Cada celebración tiene su lugar : framed, 68px of #galeria section.section.paper "Descubrí nuestro refugio Ver Ins"'s ground shows
+  screen-short     section.section.choice section.section.choice "Tu próxima escapada emp: 1112px tall; one screen under the nav is 1180px
+  neighbour-ground section.section.choice section.section.choice "Tu próxima escapada emp: framed, 68px of #encontranos section.section.farewell "Nos vemos en Portal del Nevado A"'s ground shows
+  screen-short     #encontranos section.section.farewell "Nos vemos en Portal del Nevado : 968px tall; one screen under the nav is 1180px
+  sparse           #encontranos section.section.farewell "Nos vemos en Portal del Nevado : its content fills 39% of its screen; merge it or give it its visual (0.55 is the aim)
+  neighbour        #encontranos section.section.farewell "Nos vemos en Portal del Nevado : framed, 212px of the footer shows
+
+768x1024  lines x 34.6 and 733.4, nav 0px, one screen 1024px
+  hero 1024 tall; h1 86.784px/0.99, 1 lines, 526x86 at 121,277; lead 18/26.64, 1 lines, 526 wide; buttons 1 x 54; visual -
+  stress: place h1 at 48 of 48 characters takes 3 lines, hero 1024 tall
+  section section.hero.hero--place section.hero.hero--place "Portal de y     0  h  1024  content 1024
+  section section.section.statement section.section.statement "Un luga y  1024  h  1024  content 838
+  section #domos section.section.paper "Dormí diferente ExteriorInteri y  2048  h   956  content 600
+  section #recorrido section.section.crossing "Entrá al domo Entrá al  y  3004  h   956  content 956
+  section #experiencia section.section.paper "El placer de no hacer na y  3960  h  3072  content 3072
+  section #eventos section.section.banquet "Momentos que quedan para s y  7032  h  1024  content 1024
+  section #celebraciones section.section.paper "Cada celebración tiene y  8056  h   956  content 584
+  section #galeria section.section.paper "Descubrí nuestro refugio Ver y  9012  h  1437  content 1308
+  section section.section.choice section.section.choice "Tu próxima es y 10449  h   956  content 738
+  section #encontranos section.section.farewell "Nos vemos en Portal d y 11405  h   840  content 377
+  edge-left        section.section.statement div.portrait.grove: starts at x 54.4; the lines are 34.6 and the column starts
+  edge-right       section.section.statement div.portrait.grove: ends at x 371.4; the right line is 733.4
+  edge-left        section.section.statement div.portrait.table: starts at x 403.2; the lines are 34.6 and the column starts
+  edge-right       section.section.statement div.portrait.table: ends at x 683.9; the right line is 733.4
+  edge-right       #domos figure.room: ends at x 398; the right line is 733.4
+  edge-left        #domos h3 "La geometría del domo": starts at x 428.7; the lines are 34.6 and the column starts
+  edge-left        #domos p "Los senderos cruzan el césped ha": starts at x 428.7; the lines are 34.6 and the column starts
+  edge-left        #domos dl "En el domoCama matrimonial · Coc": starts at x 428.7; the lines are 34.6 and the column starts
+  edge-right       #eventos svg: ends at x 128.6; the right line is 733.4
+  edge-left        #celebraciones div "¿Imaginás la ceremonia en el par": starts at x 399.4; the lines are 34.6 and the column starts
+  edge-left        #celebraciones figure: starts at x 399.4; the lines are 34.6 and the column starts
+  edge-left        #celebraciones p "¿Imaginás la ceremonia en el par": starts at x 399.4; the lines are 34.6 and the column starts
+  edge-left        footer nav "DomosExperienciaEventosGalería": starts at x 403.2; the lines are 34.6 and the column starts
+  edge-left        footer address "Alem Norte 1420General Alvear, M": starts at x 403.2; the lines are 34.6 and the column starts
+  one-sided        #domos section.section.paper "Dormí diferente ExteriorInterior": its visuals end at x 398, short of the right line 733.4
+  screen-short     #domos section.section.paper "Dormí diferente ExteriorInterior": 956px tall; one screen under the nav is 1024px
+  neighbour        #domos section.section.paper "Dormí diferente ExteriorInterior": framed, 68px of #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese" shows
+  screen-short     #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": 956px tall; one screen under the nav is 1024px
+  neighbour-ground #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": framed, 68px of #experiencia section.section.paper "El placer de no hacer nadaConsul"'s ground shows
+  screen-short     #celebraciones section.section.paper "Cada celebración tiene su lugar : 956px tall; one screen under the nav is 1024px
+  neighbour-ground #celebraciones section.section.paper "Cada celebración tiene su lugar : framed, 68px of #galeria section.section.paper "Descubrí nuestro refugio Ver Ins"'s ground shows
+  screen-short     section.section.choice section.section.choice "Tu próxima escapada emp: 956px tall; one screen under the nav is 1024px
+  neighbour-ground section.section.choice section.section.choice "Tu próxima escapada emp: framed, 68px of #encontranos section.section.farewell "Nos vemos en Portal del Nevado A"'s ground shows
+  screen-short     #encontranos section.section.farewell "Nos vemos en Portal del Nevado : 840px tall; one screen under the nav is 1024px
+  sparse           #encontranos section.section.farewell "Nos vemos en Portal del Nevado : its content fills 45% of its screen; merge it or give it its visual (0.55 is the aim)
+  neighbour        #encontranos section.section.farewell "Nos vemos en Portal del Nevado : framed, 184px of the footer shows
+
+390x844  lines x 21.8 and 368.2, nav 0px, one screen 844px
+  hero 844 tall; h1 71.76px/0.91, 2 lines, 346x131 at 22,167; lead 16.185/22.9827, 2 lines, 291 wide; buttons 1 x 50; visual -
+  stress: place h1 at 48 of 48 characters takes 5 lines, hero 956 tall
+  section section.hero.hero--place section.hero.hero--place "Portal de y     0  h   844  content 844
+  section section.section.statement section.section.statement "Un luga y   844  h   830  content 686
+  section #domos section.section.paper "Dormí diferente ExteriorInteri y  1674  h  1027  content 902
+  section #recorrido section.section.crossing "Entrá al domo Entrá al  y  2700  h   712  content 712
+  section #experiencia section.section.paper "El placer de no hacer na y  3413  h  2532  content 2532
+  section #eventos section.section.banquet "Momentos que quedan para s y  5945  h   793  content 793
+  section #celebraciones section.section.paper "Cada celebración tiene y  6738  h   961  content 817
+  section #galeria section.section.paper "Descubrí nuestro refugio Ver y  7699  h  1647  content 1517
+  section section.section.choice section.section.choice "Tu próxima es y  9346  h   925  content 893
+  section #encontranos section.section.farewell "Nos vemos en Portal d y 10271  h   556  content 336
+  edge-right       section.section.statement div.portrait.grove: ends at x 202.5; the right line is 368.2
+  edge-left        section.section.statement div.portrait.table: starts at x 194.2; the lines are 21.8 and the column starts
+  edge-right       #eventos svg: ends at x 101.8; the right line is 368.2
+  edge-left        footer div "Consultar estadía Consultar even": starts at x 218.1; the lines are 21.8 and the column starts
+  screen-short     section.section.statement section.section.statement "Un lugar para des: 830px tall; one screen under the nav is 844px
+  screen-height    section.section.statement section.section.statement "Un lugar para des: 830px, 0.98 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills
+  neighbour-ground section.section.statement section.section.statement "Un lugar para des: framed, 14px of #domos section.section.paper "Dormí diferente ExteriorInterior"'s ground shows
+  screen-short     #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": 712px tall; one screen under the nav is 844px
+  screen-height    #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": 712px, 0.84 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills
+  neighbour-ground #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": framed, 132px of #experiencia section.section.paper "El placer de no hacer nadaConsul"'s ground shows
+  screen-short     #eventos section.section.banquet "Momentos que quedan para siempre": 793px tall; one screen under the nav is 844px
+  screen-height    #eventos section.section.banquet "Momentos que quedan para siempre": 793px, 0.94 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills
+  neighbour-ground #eventos section.section.banquet "Momentos que quedan para siempre": framed, 51px of #celebraciones section.section.paper "Cada celebración tiene su lugar "'s ground shows
+  neighbour        #galeria section.section.paper "Descubrí nuestro refugio Ver Ins": framed, 9px of section.section.choice section.section.choice "Tu próxima escapada empieza acá " shows
+  screen-short     #encontranos section.section.farewell "Nos vemos en Portal del Nevado : 556px tall; one screen under the nav is 844px
+  screen-height    #encontranos section.section.farewell "Nos vemos en Portal del Nevado : 556px, 0.66 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills
+  neighbour        #encontranos section.section.farewell "Nos vemos en Portal del Nevado : framed, 289px of the footer shows
+  hero-maxchars    section.hero.hero--place section.hero.hero--place "Portal del Nevado d: with a 48-character h1 (heroes.json maxChars): ends at y 956, past the fold (844): 1.13 screens tall
+  hero-lines       section.hero h1: the check fills the h1 to 48 characters (this hero's maxChars in heroes.json), not the page's own: it takes 5 lines at 390, 3 at most
+
+320x568  lines x 16 and 304, nav 0px, one screen 568px
+  hero 568 tall; h1 58px/0.91, 2 lines, 288x106 at 16,94; lead 16/22.72, 2 lines, 288 wide; buttons 1 x 50; visual -
+  stress: place h1 at 48 of 48 characters takes 5 lines, hero 690 tall
+  section section.hero.hero--place section.hero.hero--place "Portal de y     0  h   568  content 568
+  section section.section.statement section.section.statement "Un luga y   568  h   766  content 622
+  section #domos section.section.paper "Dormí diferente ExteriorInteri y  1334  h  1071  content 945
+  section #recorrido section.section.crossing "Entrá al domo Entrá al  y  2406  h   459  content 459
+  section #experiencia section.section.paper "El placer de no hacer na y  2864  h  1309  content 1165
+  section #eventos section.section.banquet "Momentos que quedan para s y  4173  h   651  content 651
+  section #celebraciones section.section.paper "Cada celebración tiene y  4825  h   989  content 845
+  section #galeria section.section.paper "Descubrí nuestro refugio Ver y  5814  h  1464  content 1334
+  section section.section.choice section.section.choice "Tu próxima es y  7277  h   730  content 698
+  section #encontranos section.section.farewell "Nos vemos en Portal d y  8007  h   611  content 391
+  edge-right       section.section.statement div.portrait.grove: ends at x 166.3; the right line is 304
+  edge-left        section.section.statement div.portrait.table: starts at x 159.2; the lines are 16 and the column starts
+  edge-right       #eventos svg: ends at x 96; the right line is 304
+  edge-left        footer div "Consultar estadía Consultar even": starts at x 153.9; the lines are 16 and the column starts
+  neighbour        #domos section.section.paper "Dormí diferente ExteriorInterior": framed, 65px of #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese" shows
+  screen-short     #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": 459px tall; one screen under the nav is 568px
+  screen-height    #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": 459px, 0.81 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills
+  neighbour        #recorrido section.section.crossing "Entrá al domo Entrá al domo Rese": framed, 37px of #experiencia section.section.paper "El placer de no hacer nadaConsul" shows
+  screen-height    #experiencia section.section.paper "El placer de no hacer nadaConsul": 1309px, 2.30 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills
+  neighbour        #celebraciones section.section.paper "Cada celebración tiene su lugar : framed, 75px of #galeria section.section.paper "Descubrí nuestro refugio Ver Ins" shows
+  screen-height    #galeria section.section.paper "Descubrí nuestro refugio Ver Ins": 1464px, 2.58 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills
+  screen-height    #encontranos section.section.farewell "Nos vemos en Portal del Nevado : 611px, 1.08 screens; a section is exactly one or two (--h), or on a phone at least one that its content fills
+  hero-maxchars    section.hero.hero--place section.hero.hero--place "Portal del Nevado d: with a 48-character h1 (heroes.json maxChars): ends at y 690, past the fold (568): 1.21 screens tall
+  hero-lines       section.hero h1: the check fills the h1 to 48 characters (this hero's maxChars in heroes.json), not the page's own: it takes 5 lines at 320, 3 at most

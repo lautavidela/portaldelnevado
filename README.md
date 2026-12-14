@@ -1,35 +1,36 @@
-# Portal del Nevado · Etapa 1
+# Portal del Nevado · Segunda etapa
 
-Abrí **[index.html](index.html)** con doble clic en el navegador. Si recibiste el ZIP, descomprimí la carpeta entera primero. La tipografía, las imágenes y el código se cargan desde la misma carpeta. Para abrir WhatsApp, Instagram o Maps hace falta conexión.
+Propuesta web no oficial para el complejo de General Alvear, Mendoza. La portada elegida es «Escape en los Domos». Las imágenes son ilustraciones fotográficas generadas con IA a partir de las referencias recibidas.
 
-[Ver las tres portadas juntas en escritorio y celular](docs/comparativa.jpg)
+## Abrir el sitio
 
-| Portada | Qué conviene mirar | Consulta principal |
-| --- | --- | --- |
-| [01 · Escape en los Domos](index.html) | El nombre en el cielo y la silueta de los domos al atardecer. | Estadía |
-| [02 · Experiencia Portal del Nevado](experiencia.html) | Tres ventanas al parque, al interior del domo y al agua. Probá abrir cada foto. | Estadía |
-| [03 · Celebraciones Memorables](eventos.html) | La mesa del salón y una composición inspirada en una invitación. | Fecha de evento y visita al salón |
+Descomprimí la carpeta completa y abrí [index.html](index.html). Podés entrar directamente a [consultar una estadía](reservar/index.html) o [consultar un evento](eventos/index.html?tipo=casamiento). La página, sus tipografías y sus imágenes se sirven en local. Se requiere conexión para navegar a WhatsApp, Instagram y Google Maps.
 
-## Cómo comparar
+Los enlaces funcionan al abrir los HTML desde el disco y bajo un servidor estático que resuelva `index.html` en cada carpeta. En HTTP, las rutas son `/`, `/reservar/` y `/eventos/`. Para una prueba local, ejecutá desde la raíz, si disponés de Python 3, `python -m http.server 8000 --bind 127.0.0.1` y abrí [localhost](http://127.0.0.1:8000/). No hace falta configurar un dominio.
 
-- Usá las flechas de la esquina inferior derecha o las teclas **←** y **→** para cambiar de portada. En el menú también podés ir directo a Domos, Experiencia o Eventos.
-- El botón central o **Galería** abre un recorrido por seis imágenes. Seleccioná una miniatura o usá las flechas del teclado. Podés cerrar con la cruz o con **Esc**.
-- El botón de consulta de la galería se adapta a la foto. WhatsApp prepara un mensaje que podés editar y enviar. La disponibilidad y la reserva se confirman con el complejo.
-- La ubicación abre Google Maps. En el celular, el menú reúne también la dirección, el teléfono e Instagram.
-- El sitio respeta la preferencia del sistema de reducir movimiento. La profundidad que sigue al puntero se activa con mouse.
+## Recorrido para una presentación
 
-## Antes de publicar
+1. En la primera pantalla, usá las flechas o deslizá para recorrer el parque, la piscina y el salón.
+2. En «Dormí diferente», cambiá entre exterior, interior, cocina y entorno. Seguí con «Conocé el interior» y después «Entrá al domo». Podés salir, seguir bajando o consultar una estadía.
+3. En «Cada celebración tiene su lugar», elegí un evento. El enlace de consulta lleva la categoría al formulario. También se puede acceder a una consulta en blanco desde «Consultá por tu evento».
+4. Abrí la galería, elegí un filtro y probá el visor a pantalla completa.
+5. En cualquiera de las consultas, completá el formulario para ver el resumen. «Continuar por WhatsApp» abre un borrador en el número oficial. El visitante decide si lo envía. Para una presentación sin contactos externos, detenete antes de abrir WhatsApp.
 
-Esta entrega permite elegir una dirección para continuar la landing. Las escenas se reinterpretaron con IA y el águila se redibujó en SVG. Revisá la fidelidad del lugar y de la marca con el complejo. El número publicado es 2625-668100 y los enlaces usan +54 9 2625 668100. Conviene confirmar con el titular que recibe las consultas en esa línea.
+## Editar y regenerar
 
-## Para continuar el desarrollo
+La compilación usa Node.js 22 o posterior, sin paquetes adicionales. Para cambiar contenido, editá [src/content.mjs](src/content.mjs). Ejecutá desde la raíz del proyecto
 
-Los HTML ya están generados. Para cambiar los textos, enlaces, el orden de las fotos o la estructura, editá `build.mjs` y ejecutá `node build.mjs`. Solo hace falta Node.js para regenerar los archivos. El comando reemplaza las tres páginas.
+```sh
+node build.mjs
+node tests/consultas.mjs
+```
 
-- `assets/portal.css` define las tres composiciones y la adaptación a pantalla.
-- `assets/portal.js` controla los diálogos, las consultas y el movimiento del fondo.
-- `assets/motion` contiene los estilos y el módulo de entrada. Al generar los HTML se integra el módulo para abrir las propuestas sin servidor.
-- `assets/fotos` reúne las escenas en WebP, las variantes de menor tamaño y las miniaturas. Las fuentes y sus licencias se encuentran en `assets/fonts`.
-- [Información del complejo](PRODUCT.md) · [Dirección de arte](docs/direcciones.md) · [Origen de las imágenes](docs/imagenes.md) · [Verificación](docs/verificacion.md)
+El primer comando escribe los tres HTML. El segundo comprueba fechas, mensajes y archivos enlazados. Los cambios manuales en los HTML generados se pierden al compilar. Para probar las interacciones, abrí [tests/navegador.html](tests/navegador.html) mediante el servidor local y esperá que el informe llegue a cinco recorridos. La prueba intercepta la apertura de WhatsApp.
 
-Al definir el dominio final, configurá las URL absolutas de las vistas previas de redes y el enlace canónico de la propuesta elegida.
+- [Arquitectura y edición](docs/etapa2.md)
+- [Inventario y procedencia de imágenes](docs/recursos.md)
+- [Pruebas y límites](docs/pruebas.md)
+
+La entrega es estática. Los formularios funcionan con JavaScript. El calendario sirve para pedir fechas. Para conocer cupos, importes y condiciones hay que esperar la respuesta del complejo. No hay pagos ni almacenamiento de consultas. Los HTML tienen `noindex,nofollow`. Esta directiva no restringe el acceso al sitio. La propuesta queda en local y requiere autorización del titular antes de publicarse.
+
+Los documentos [direcciones](docs/direcciones.md), [imágenes](docs/imagenes.md), [verificación](docs/verificacion.md) y [DESIGN.md](DESIGN.md) describen la exploración de la primera etapa. El ZIP de distribución se limita a la dirección elegida. En el repositorio permanecen las otras dos pruebas de portada y el archivo independiente de la primera etapa.

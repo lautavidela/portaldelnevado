@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Prueba local de Portal del Nevado</title>
+<style>
+body {margin:0;background:#f6f2e7;display:flex;flex-wrap:wrap}
+iframe {border:0}
+output {position:fixed;bottom:0;background:#183628;color:white;padding:12px;width:100%;font:15px/1.4 monospace}
+</style>
+<output>Pruebas en curso</output>
+<script>
+let count=0, finished=0
+const errors=[]
+const out=document.querySelector('output')
+const delay=n=>new Promise(r=>setTimeout(r,n))
+function report(){
+ out.textContent=`${count} comprobaciones · ${finished}/5 recorridos · ${errors.length?errors.join(' | '):'sin errores detectados'}`
+ if(errors.length)out.style.background='#721'
+}
+async function test(src,width,height,scenario){
+ const frame=document.createElement('iframe')
+ frame.width=width
+ frame.height=height
+ const loaded=new Promise(done=>frame.onload=done)
+ frame.src='../'+src
+ document.body.append(frame)
+ await loaded
+ const w=frame.contentWindow, d=w.document
+ const find=s=>d.querySelector(s)
+ const all=s=>[...d.querySelectorAll(s)]
+ const click=s=>find(s).click()
+ const check=(condition,msg)=>{
+   if(!condition)errors.push(scenario+' '+msg)
+   else count++
+ }
+ const key=(k,el=d)=>el.dispatchEvent(new w.KeyboardEvent('keydown',{key:k,bubbles:true,cancelable:true}))
+ const field=(name,val)=>{
+   const node=find('[name="'+name+'"]')
+   node.value=val
+   node.dispatchEvent(new w.Event('input',{bubbles:true}))
+   node.dispatchEvent(new w.Event('change',{bubbles:true}))
+ }
+ w.addEventListener('error',e=>{errors.push(e.message);report()})
+ let opens=[]
+ w.open=(url)=>{opens.push(new URL(url))}
+ const submit=()=>click('[type=submit]')
+ function draft(){
+   const url=opens.at(-1)
+   check(url?.origin+url?.pathname==='https://wa.me/5492625668100','número')
+   return url?.searchParams.get('text') || ''
+ }
+ await d.fonts.ready
+ d.documentElement.style.scrollBehavior='auto'
+ const scroll=s=>w.scrollTo(0,find(s).getBoundingClientRect().top+w.scrollY)
+ check(d.documentElement.scrollWidth<=w.innerWidth,'desborde')
+ if(scenario==='estadia'){
+   const match=s=>find('#summary').textContent.includes(s)
+   const date=s=>'[data-day="'+s+'"]'
+   const go=s=>click(date(s))
+   const today=find('[aria-current=date]').dataset.day
+   for(const day of all('[data-day]'))check(day.disabled===(day.dataset.day<today),'pasado')
+   submit()
+   check(!opens.length&&find('#error').textContent,'vacío')
+   const january=(+today.slice(0,4)+1)+'-01-'
+   for(let n=0;n<12&&!find(date(january+'15'));n++)click('[rel=next]')
+   go(january+'15')
+   check(find(date(january+'15')).disabled&&find(date(january+'14')).disabled,'orden')
+   key('ArrowRight',d.activeElement)
+   check(d.activeElement.dataset.day===january+'17','teclado')
+   go(january+'18')
+   check(match('3 noches'),'enero')
+   field('adults',0)
+   submit()
+   check(!opens.length,'sin adultos')
+   field('adults',3)
+   field('children',2)
+   field('domes',2)
+   field('notes','¿Pileta & sol? 100% #1 + 2')
+   field('person','María')
+   check(match('5 huéspedes')&&match('2 domos'),'resumen')
+   submit()
+   const msg=draft()
+   check(msg.includes('Noches: 3')&&msg.includes('María')&&msg.includes('¿Pileta & sol? 100% #1 + 2'),'borrador')
+   click('#arrival')
+   go(january+'17')
+   check(match('1 noche'),'cambio')
+   click('#reset')
+   check(find('#departure').disabled&&!match('noche'),'limpieza')
+   go(today)
+   key('PageDown',d.activeElement)
+   d.activeElement.click()
+   check(match('noche'),'otro mes')
+   click('#reset')
+   for(let n=0;n<12&&!find(date(january+'15'));n++)click('[rel=next]')
+   go(january+'15');go(january+'18')
+ }else if(scenario==='evento'){
+   check(find('select').value==='quince','preselección')
+   field('guests',-2)
+   submit()
+   check(!opens.length,'invitados')
+   field('guests',80)
+   submit()
+   let msg=draft()
+   check(msg.includes('Fiesta de 15')&&!msg.includes('Fecha')&&msg.includes('80'),'sin fecha')
+   field('type','reunion')
+   field('date','2020-03-20')
+   submit()
+   check(opens.length===1,'fecha pasada')
+   field('date','2099-03-20')
+   field('notes','Visita & salón')
+   submit()
+   msg=draft()
+   check(msg.includes('Visita & salón')&&msg.includes('Reunión')&&msg.includes('20/03/2099'),'con fecha')
+   check(find('.cover img').src.endsWith('copas-web.webp'),'cambio foto')
+ }else if(scenario==='landing'){
+   click('.nav__toggle')
+   check(find('#menu').open,'menú')
+   click('#menu [data-close]')
+   check(!find('#menu').open,'menú cierre')
+   find('.hero [rel=next]').focus()
+   key('ArrowRight')
+   check(find('.hero .btn').hash==='#experiencia','tecla')
+   click('.hero [rel=next]')
+   check(find('.hero .btn').hash==='#eventos','evento')
+   click('.hero [rel=next]')
+   check(find('.hero .btn').hash==='#domos','bucle')
+   for(const el of all('[data-view]')){
+     el.click()
+     check(el.ariaPressed==='true'&&find('.details p').textContent.length>12,'vista')
+   }
+   for(const el of all('[data-event]')){
+     el.click()
+     check(new URL(find('#occasion a').href).searchParams.get('tipo')===el.dataset.event,'tipo')
+   }
+   for(const el of all('[data-filter]')){
+     el.click()
+     check(all('.mosaic button:not([hidden])').length>0,'filtro')
+   }
+   click('[data-filter=todas]')
+   click('#more')
+   check(all('.mosaic button:not([hidden])').length===15,'más')
+   click('[data-filter=agua]')
+   scroll('#galeria')
+   click('.mosaic button:not([hidden])')
+   const dialog=find('#photos-dialog')
+   check(dialog.open&&dialog.contains(d.activeElement),'apertura')
+   key('ArrowRight')
+   check(find('.film small').textContent.startsWith('2 /'),'flecha')
+   const touch=(type,x)=>dialog.dispatchEvent(Object.assign(new w.Event(type),{touches:[{clientX:x,clientY:10}],changedTouches:[{clientX:x,clientY:10}]}))
+   touch('touchstart',20); touch('touchend',120)
+   check(find('.film small').textContent.startsWith('1 /'),'gesto')
+   click('#photos-dialog [data-close]')
+   check(!dialog.open&&find('[data-filter=agua]').ariaPressed==='true','filtro conservado')
+   click('.mosaic button:not([hidden])')
+ }else if(scenario==='puerta'){
+   scroll('#recorrido')
+   const img=find('.threshold img')
+   img.loading='eager'
+   await img.decode()
+   find('#enter').focus()
+   click('#enter')
+   await delay(180)
+   check(!find('#inside').hidden,'entrar')
+   key('Escape')
+   check(find('#inside').hidden,'salir')
+   scroll('#recorrido')
+   click('#enter')
+ }else{
+   scroll('#experiencia')
+   await delay(300)
+   check(find('.mo-ph__pic img').naturalWidth>0,'primera foto')
+ }
+ await delay(650)
+ check(d.documentElement.scrollWidth<=w.innerWidth,'desborde al cambiar')
+ finished++
+ report()
+}
+for(const args of [
+ ['reservar/index.html',390,850,'estadia'],['eventos/index.html?tipo=quince',360,850,'evento'],['index.html',390,850,'landing'],
+ ['index.html',760,650,'puerta'],['index.html',380,650,'piscina']
+])test(...args).catch(e=>{errors.push(args[3]+': '+e.message);report()})
+</script>
+</html>

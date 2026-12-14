@@ -1,0 +1,11 @@
+
+== index.html  (377 words)  0 FAIL, 0 WARN
+
+== reservar/index.html  (104 words)  0 FAIL, 0 WARN
+
+== eventos/index.html  (78 words)  0 FAIL, 0 WARN
+
+== across files: the first headings side by side
+  index.html: Portal del Nevado
+  reservar/index.html: Una pausa en Mendoza
+  eventos/index.html: Celebrá a tu manera

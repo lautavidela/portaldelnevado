@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Elección delegada. HTML, CSS y JavaScript con recursos locales. Cada alternativa se puede abrir como archivo. Node sirve para regenerar las tres páginas desde una misma plantilla.
+HTML, CSS y JavaScript con recursos locales. Node genera la portada y las consultas de estadías y eventos a partir de datos comerciales compartidos.
 
 ## Users
 
@@ -24,11 +24,11 @@ Domos geodésicos, parque, piscina, jacuzzi y un salón de eventos en el mismo c
 
 ## Capabilities and Constraints
 
-La primera etapa compara tres portadas. La elección de la dirección y el desarrollo del resto de la landing quedan pendientes. El contacto es directo, sin disponibilidad en tiempo real, tarifas ni promociones.
+La dirección elegida es Escape en los Domos. La página integra dos recorridos, un calendario en hora de Mendoza y consultas por WhatsApp con borrador editable. No se simulan inventario, disponibilidad en tiempo real, contratos, precios ni pagos.
 
 ## Brand Commitments
 
-Águila blanca de alas extendidas y nombre Portal del Nevado. Voseo argentino. Preservar las dos propuestas en cada alternativa.
+Águila blanca de alas extendidas y nombre Portal del Nevado. Voseo argentino. Preservar la portada elegida y dar protagonismo al alojamiento y al salón. Identificar la propuesta no oficial y las imágenes ilustrativas.
 
 ## Evidence on Hand
 
@@ -38,6 +38,6 @@ El cliente proporcionó las fotos y piezas promocionales como referencia. Las es
 - WhatsApp y contacto 2625-668100.
 - [Instagram](https://www.instagram.com/portaldelnevado/?hl=es-la) y [ubicación](https://maps.app.goo.gl/VaCGqZ18xbXiaKGYA).
 - [Referencia del salón](https://www.instagram.com/p/DgpohQ_ER_P/?hl=es-la&img_index=4).
-- Servicios confirmados de cochera, cama matrimonial, cocina, wifi gratuito, piscina, jacuzzi, parrilla y espacios verdes.
+- Servicios anunciados de cochera, cama matrimonial, cocina, wifi gratuito, piscina y jacuzzi. La parrilla y los espacios verdes se observan en las referencias.
 - Bodas, fiestas de 15, cumpleaños, bautismos, capacitaciones, reuniones y festejos empresariales.
 
