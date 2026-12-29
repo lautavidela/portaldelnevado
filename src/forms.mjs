@@ -1,8 +1,8 @@
-import {place,routes,events,otherEvent,gallery} from './content.mjs'
+import {place,contact,routes,events,otherEvent,gallery} from './content.mjs'
 import {head,brand,icon,photo} from './layout.mjs'
 
 const count = (id,label,min,value) => `<label>${label}
-  <input name="${id}" type="number" min="${min}" step="1" inputmode="numeric" ${value!==''?'required':''} value="${value}" placeholder="Opcional"></label>`
+  <input name="${id}" type="number" min="${min}" step="1" inputmode="numeric" ${id==='domes'?'placeholder="Opcional"':'required'} value="${value}"></label>`
 const heading = `<div class="dates">
   <button type="button" aria-pressed="true" id="arrival">Llegada <strong>Elegí una fecha</strong></button>
   <button type="button" aria-pressed="false" id="departure" disabled>Salida <strong>Elegí una fecha</strong></button>
@@ -33,17 +33,16 @@ const party = `<label>Tipo de evento
   </select>
 </label>
 <div class="event-info">
-  <label>Fecha estimada <small>(opcional)</small><input type="date" name="date"></label>
-  ${count('guests','Invitados aprox.',1,'').replace('placeholder="Opcional"','required placeholder="Cantidad"')}
+  <label>Fecha estimada <small>(opcional)</small><input type="date" name="date" max="9999-12-31"></label>
+  ${count('guests','Cantidad estimada de invitados',1,'')}
 </div>`
 
 export function formPage(isStay){
   const page=isStay?'estadia':'salon'
-  const name=isStay?'Consulta de estadía':'Consulta de evento'
   const cover=isStay?'escape':'celebrar'
   const back=isStay?'domos':'eventos'
   const note=isStay?place.stayNote:place.eventNote
-  return `${head(name,note,page)}
+  return `${head(page)}
 <body>
   <main class="inquiry">
     <div class="cover">
@@ -60,14 +59,14 @@ export function formPage(isStay){
         <p class="note">${note}</p>
         ${isStay?stay:party}
         <div class="extras">
-          <label>Nombre <small>(opcional)</small><input name="person" autocomplete="given-name" placeholder="Tu nombre"></label>
-          <label>Observaciones <small>(opcional)</small><textarea name="notes" rows="1" placeholder="${isStay?'¿Alguna consulta?':'¿Qué tenés en mente?'}"></textarea></label>
+          <label>Nombre <small>(opcional)</small><input name="person" autocomplete="given-name" maxlength="80" placeholder="Tu nombre"></label>
+          <label>Observaciones <small>(opcional)</small><textarea name="notes" rows="1" maxlength="500" placeholder="${isStay?'¿Alguna consulta?':'¿Qué tenés en mente?'}"></textarea></label>
         </div>
         <div id="summary" role="status" aria-atomic="true"></div>
         <p id="error" role="alert"></p>
         <button class="btn btn--primary" type="submit" disabled>Continuar por WhatsApp ${icon('external')}</button>
-        <p class="help">Se abre un borrador que podés editar. ${isStay?'La consulta no confirma una reserva.':'El salón se reserva directamente con el complejo.'}</p>
-        <noscript>Para preparar el mensaje, activá JavaScript o <a href="${place.whatsapp}">escribinos por WhatsApp</a>.</noscript>
+        <p class="help">Podés editar el mensaje antes de enviarlo. La reserva queda sujeta a nuestra confirmación.</p>
+        <noscript><a href="${contact(isStay?'stay':'event')}">Consultanos directamente por WhatsApp</a>.</noscript>
         <div class="switch"><a href="../${isStay?routes.event:routes.stay}">${isStay?'Quiero consultar por un evento':'Quiero consultar una estadía'} ${icon('arrow')}</a></div>
         <p class="disclosure">${place.notice}</p>
       </form>

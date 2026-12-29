@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es-AR">
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<title>Control de tamaños y recursos de dist</title>
+<style>
+body { margin:0; background:#ccc; font:15px/1.4 monospace }
+main { display:grid; grid-template-columns:repeat(3,1fr); gap:3px }
+div { overflow:hidden; position:relative; background:white }
+iframe { border:0; display:block; transform-origin:0 0 }
+output { display:block; padding:12px; background:#183628; color:white; white-space:pre-wrap }
+</style>
+<output>Comprobando recursos y tamaños</output>
+<main></main>
+<script>
+const sizes=[[1920,1080],[1440,900],[1366,768],[1024,768],[768,1024],[430,932],[390,844],[375,812],[360,800]]
+const issues=[],out=document.querySelector('output')
+const wait=t=>new Promise(done=>setTimeout(done,t))
+let loaded=0, requests=0, links=0
+function report(){
+ out.textContent=`${loaded}/27 vistas. ${requests} solicitudes locales. ${links} enlaces. ${issues.length} incidencias.\n${issues.join('\n')}`
+ if(issues.length)out.style.background='#721'
+}
+async function view(page,width,height){
+ const wrap=document.createElement('div')
+ const f=document.createElement('iframe')
+ const scale=Math.min((innerWidth-6)/3/width,435/height)
+ wrap.style.height=Math.ceil(height*scale)+22+'px'
+ wrap.textContent=(page||'/')+' · '+width+' × '+height
+ f.width=width
+ f.height=height
+ f.style.transform='scale('+scale+')'
+ const ready=new Promise(r=>f.onload=r)
+ f.src='../dist/'+page
+ wrap.append(f)
+ document.querySelector('main').append(wrap)
+ await ready
+ const d=f.contentDocument,w=f.contentWindow
+ const children=selector=>[...d.querySelectorAll(selector)]
+ const fail=msg=>{issues.push(page+' '+width+' '+msg);report()}
+ w.addEventListener('error',e=>fail(e.message||e.target.src),true)
+ w.addEventListener('unhandledrejection',e=>fail(String(e.reason)))
+ if(w.innerWidth!==width||w.innerHeight!==height) fail('dimensiones')
+ for(const img of d.images)img.loading='eager'
+ await Promise.all([d.fonts.ready,...[...d.images].map(el=>el.decode().catch(()=>fail(el.src)))])
+ await wait(100)
+ if(d.documentElement.scrollWidth>width)fail('desborde')
+ for(const el of children('button,h1,h2,h3,.nav__link,.btn,footer p,form label,.cover-nav,.details p,.film')){
+   const r=el.getBoundingClientRect()
+   if(!r.width||el.id==='portal')continue
+   if((r.x<-1||r.right>width+1||el.scrollWidth>el.clientWidth+2)&&el.clientWidth)fail('ancho '+el.tagName+' '+el.textContent.trim().slice(0,20))
+ }
+ for(const a of children('a[href]')){
+   links++
+   if(!a.getAttribute('href')||a.getAttribute('href')==='#')fail('enlace vacío')
+   if(a.origin===w.location.origin){
+     if(!a.pathname.startsWith('/dist/'))fail(a.href)
+     if(a.pathname===w.location.pathname&&a.hash&&!d.getElementById(a.hash.slice(1)))fail(a.hash)
+   }
+ }
+ const files=w.performance.getEntriesByType('resource')
+ requests+=files.length
+ for(const file of files){
+   if(file.responseStatus>=400||file.name.startsWith('http')&&!file.name.startsWith(w.location.origin+'/dist/'))fail(file.name+' '+file.responseStatus)
+ }
+ if([...d.fonts].filter(font=>font.status==='loaded').length<3)fail('tipografías')
+ if(!d.querySelector('h1')||d.querySelector('[data-moment-failed]'))fail('contenido')
+ if(page===''){
+   const hero=d.querySelector('.hero')
+   const title=d.querySelector('.hero-text').getBoundingClientRect()
+   if(title.top<d.querySelector('.nav').getBoundingClientRect().bottom-2||title.bottom>hero.querySelector('.edge').getBoundingClientRect().top)fail('título')
+   const nav=children('.nav__bar > :not(.skip-link)').map(el=>el.getBoundingClientRect()).filter(r=>r.width)
+   if(nav.some((r,i)=>i&&r.left<nav[i-1].right))fail('navegación')
+ }
+ loaded++
+ report()
+}
+;(async()=>{
+ for(const size of sizes) await Promise.all(['','reservar/','eventos/'].map(page=>view(page,...size)))
+ document.documentElement.dataset.ready='1'
+})().catch(e=>{issues.push(e.message);report()})
+</script>
+</html>

@@ -23,7 +23,7 @@ async function test(src,width,height,scenario){
  frame.width=width
  frame.height=height
  const loaded=new Promise(done=>frame.onload=done)
- frame.src='../'+src
+ frame.src='../dist/'+src
  document.body.append(frame)
  await loaded
  const w=frame.contentWindow, d=w.document
@@ -41,7 +41,12 @@ async function test(src,width,height,scenario){
    node.dispatchEvent(new w.Event('input',{bubbles:true}))
    node.dispatchEvent(new w.Event('change',{bubbles:true}))
  }
- w.addEventListener('error',e=>{errors.push(e.message);report()})
+ w.addEventListener('error',e=>{errors.push(e.message||e.target.src);report()},true)
+ w.addEventListener('unhandledrejection',e=>{errors.push(String(e.reason));report()})
+ for(const level of ['warn','error']) {
+   const log=w.console[level]
+   w.console[level]=(...args)=>{errors.push(level+' '+args.join(' '));report();log.apply(w.console,args)}
+ }
  let opens=[]
  w.open=(url)=>{opens.push(new URL(url))}
  const submit=()=>click('[type=submit]')
@@ -54,6 +59,16 @@ async function test(src,width,height,scenario){
  d.documentElement.style.scrollBehavior='auto'
  const scroll=s=>w.scrollTo(0,find(s).getBoundingClientRect().top+w.scrollY)
  check(d.documentElement.scrollWidth<=w.innerWidth,'desborde')
+ for(const a of all('a[href]')){
+   const external=a.origin!==w.location.origin
+   if(external){
+     check(['https://maps.app.goo.gl/VaCGqZ18xbXiaKGYA','https://www.instagram.com/portaldelnevado/','tel:+5492625668100'].includes(a.href)||
+       (a.origin+a.pathname==='https://wa.me/5492625668100'&&new URL(a.href).searchParams.has('text')),'externo '+a.href)
+     continue
+   }
+   if(a.hash && a.pathname===w.location.pathname) check(!!d.getElementById(a.hash.slice(1)),a.hash)
+   else check(['/dist/','/dist/reservar/','/dist/eventos/'].includes(a.pathname),a.href)
+ }
  if(scenario==='estadia'){
    const match=s=>find('#summary').textContent.includes(s)
    const date=s=>'[data-day="'+s+'"]'
@@ -74,6 +89,12 @@ async function test(src,width,height,scenario){
    submit()
    check(!opens.length,'sin adultos')
    field('adults',3)
+   for(const [name,val] of [['children',-1],['children','1e3'],['domes',0],['domes',1.5]]){
+     field(name,val)
+     submit()
+     check(!opens.length&&!find('[name='+name+']').validity.valid,'cantidad inválida '+name)
+     field(name,1)
+   }
    field('children',2)
    field('domes',2)
    field('notes','¿Pileta & sol? 100% #1 + 2')
@@ -85,6 +106,12 @@ async function test(src,width,height,scenario){
    click('#arrival')
    go(january+'17')
    check(match('1 noche'),'cambio')
+   click('#departure')
+   key('PageDown',d.activeElement)
+   click('[rel=prev]')
+   check(!!find(date(january+'18')),'mes anterior')
+   go(january+'19')
+   check(match('2 noches'),'corregir salida')
    click('#reset')
    check(find('#departure').disabled&&!match('noche'),'limpieza')
    go(today)
@@ -113,11 +140,33 @@ async function test(src,width,height,scenario){
    msg=draft()
    check(msg.includes('Visita & salón')&&msg.includes('Reunión')&&msg.includes('20/03/2099'),'con fecha')
    check(find('.cover img').src.endsWith('copas-web.webp'),'cambio foto')
+   const before=opens.length
+   field('type','')
+   submit()
+   check(opens.length===before,'sin tipo')
+   for(const option of all('option[value]:not([value=""])')){
+     field('type',option.value)
+     submit()
+     check(draft().includes(option.textContent)&&find('.cover img').alt===option.dataset.alt,'tipo '+option.value)
+   }
+   field('type','quince')
  }else if(scenario==='landing'){
    click('.nav__toggle')
    check(find('#menu').open,'menú')
    click('#menu [data-close]')
    check(!find('#menu').open,'menú cierre')
+   for(const a of all('#menu nav a')){
+     click('.nav__toggle')
+     a.click()
+     await delay(30)
+     check(!find('#menu').open&&w.location.hash===a.hash,'menú '+a.hash)
+   }
+   click('footer .brand')
+   await delay(50)
+   check(w.scrollY<5,'volver arriba')
+   click('.hero [rel=prev]')
+   check(find('.count').textContent==='0303','anterior')
+   click('.hero [rel=next]')
    find('.hero [rel=next]').focus()
    key('ArrowRight')
    check(find('.hero .btn').hash==='#experiencia','tecla')
@@ -140,6 +189,19 @@ async function test(src,width,height,scenario){
    click('[data-filter=todas]')
    click('#more')
    check(all('.mosaic button:not([hidden])').length===15,'más')
+   for(const tile of all('.mosaic button')){
+     tile.focus()
+     tile.click()
+     const modal=find('#photos-dialog')
+     const expected=tile.dataset.key
+     for(let k=0;k<50&&find('.enlargement img')?.dataset.subject!==expected;k++)await delay(20)
+     check(find('.enlargement img')?.dataset.subject===expected&&find('.enlargement img')?.naturalWidth>0,'ampliar '+expected)
+     click('#photos-dialog [rel=next]')
+     click('#photos-dialog [rel=prev]')
+     click('#photos-dialog [data-close]')
+     check(!modal.open&&d.activeElement===tile,'foco al cerrar '+expected)
+     await delay(30)
+   }
    click('[data-filter=agua]')
    scroll('#galeria')
    click('.mosaic button:not([hidden])')
@@ -153,6 +215,8 @@ async function test(src,width,height,scenario){
    click('#photos-dialog [data-close]')
    check(!dialog.open&&find('[data-filter=agua]').ariaPressed==='true','filtro conservado')
    click('.mosaic button:not([hidden])')
+   await delay(250)
+   check(find('.enlargement img')?.naturalWidth>0,'reabrir sin perder imagen')
  }else if(scenario==='puerta'){
    scroll('#recorrido')
    const img=find('.threshold img')
@@ -170,15 +234,24 @@ async function test(src,width,height,scenario){
    scroll('#experiencia')
    await delay(300)
    check(find('.mo-ph__pic img').naturalWidth>0,'primera foto')
+   const section=find('#experiencia')
+   if(section.classList.contains('is-live')){
+     for(let i=0;i<3;i++){
+       w.scrollTo(0,section.offsetTop+i*w.innerHeight)
+       await delay(220)
+       check(find('.mo-ph__count').textContent.startsWith('0'+(i+1)),'capítulo '+i)
+     }
+   }
  }
  await delay(650)
  check(d.documentElement.scrollWidth<=w.innerWidth,'desborde al cambiar')
+ check(!w.performance.getEntriesByType('resource').some(entry=>entry.responseStatus>=400),'solicitudes')
  finished++
  report()
 }
 for(const args of [
- ['reservar/index.html',390,850,'estadia'],['eventos/index.html?tipo=quince',360,850,'evento'],['index.html',390,850,'landing'],
- ['index.html',760,650,'puerta'],['index.html',380,650,'piscina']
+ ['reservar/',390,850,'estadia'],['eventos/?tipo=quince',360,850,'evento'],['',390,850,'landing'],
+ ['',760,650,'puerta'],['',380,650,'piscina']
 ])test(...args).catch(e=>{errors.push(args[3]+': '+e.message);report()})
 </script>
 </html>

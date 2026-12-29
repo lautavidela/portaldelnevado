@@ -1,13 +1,15 @@
 // Regenerar con "node build.mjs". Los HTML resultantes funcionan incluso desde file://.
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
+import {metadata, publicOrigin} from './seo.mjs'
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)))
 const read = file => readFileSync(file, 'utf8')
-// Protect the inline module (also used over file://) from HTML in the kit's comments.
-const motion = read('assets/motion/motion.js').replaceAll('</script>', '<\\/script>')
+export const web = process.argv.includes('--cloudflare')
+export const origin = web ? publicOrigin(process.env) : ''
 const eagle = read('assets/aguila.svg')
   .replace('fill="white"', 'fill="currentColor" aria-hidden="true"')
+  .replace('stroke="white"', 'stroke="currentColor"')
   .replace(/  <title>.*?<\/title>/, '')
 
 const paths = {
@@ -37,13 +39,13 @@ export const button = (href, label) => `<a class="btn btn--primary" href="${href
 const sizes = JSON.parse(read('src/sizes.json'))
 
 export function photo(key, width='100vw', path='', priority=false) {
-  const {src,alt} = gallery[key]
+  const {src,alt,small:thumb} = gallery[key]
   const [w,h] = sizes[key]
-  const small = width ? `srcset="${path}assets/escenas/${key}-sm.webp 560w, ${path+src} ${w}w" sizes="${width}"` : ''
-  return `<img src="${path+src}" ${small} alt="${alt}" width="${w}" height="${h}" data-source="illustration" data-subject="${key}" ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`
+  const small = width ? `srcset="${path+thumb} 560w, ${path+src} ${w}w" sizes="${width}"` : ''
+  return `<img src="${path+src}" ${small} alt="${alt}" width="${w}" height="${h}" data-subject="${key}" ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`
 }
-const moments = ['word-highlight','photo-chapters']
-export function head(title,description,form='') {
+export const moments = ['word-highlight','photo-chapters']
+export function head(form='') {
   const prefix = form ? '../assets/' : 'assets/'
   const css = ['portal', ...(form ? ['consulta'] : ['motion/motion',...moments.map(k=>'moments/'+k+'/moment'),'sitio'])]
   return `<!doctype html>
@@ -51,19 +53,15 @@ export function head(title,description,form='') {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex,nofollow">
-  <title>${place.name} · ${title}</title>
-  <meta name="description" content="${description}">
+  ${metadata(form,origin)}
   <meta name="theme-color" content="${form?'#f6f2e7':'#344b5b'}">
   <meta name="page-type" content="place">
   <meta name="page-kind" content="place">
   <meta name="site-kind" content="other">
-  <meta property="og:title" content="${place.name} · ${title}">
-  <meta property="og:description" content="${description}">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="${prefix}compartir/${form==='salon'?'eventos':'domos'}.jpg">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="${form?'../':''}${place.logo}" type="image/svg+xml">
+  <link rel="icon" href="${prefix}favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="${prefix}apple-touch-icon.png">
+  <link rel="preload" href="${prefix}fonts/cormorant-garamond-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${prefix}fonts/cormorant-garamond-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${prefix}fonts/work-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   ${css.map(file=>`<link rel="stylesheet" href="${prefix}${file}.css">`).join('\n  ')}
   ${form ? '' : `<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>`}
@@ -74,6 +72,9 @@ export function head(title,description,form='') {
 // Los módulos externos no se pueden importar por file:// en Chromium.
 const inline = file => 'data:text/javascript;base64,'+readFileSync('assets/moments/'+file+'.js').toString('base64')
 export function choreography(){
+  if(web) return `<script type="module" src="assets/motion/motion.js"></script>
+  <script type="module" src="assets/moments/moments.js"></script>`
+  const motion = read('assets/motion/motion.js').replaceAll('</script>', '<\\/script>')
   return `<script type="module">${motion}</script>
   <script type="module">
     if(location.protocol==='file:'){

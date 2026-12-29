@@ -1,42 +1,41 @@
-# Portal del Nevado · Segunda etapa
+# Portal del Nevado
 
-Propuesta web no oficial para el complejo de General Alvear, Mendoza. La portada elegida es «Escape en los Domos». Las imágenes son ilustraciones fotográficas generadas con IA a partir de las referencias recibidas.
+Sitio del complejo turístico y salón de eventos de General Alvear, Mendoza. La portada aprobada es «Escape en los Domos». [Informe interno y pendientes de publicación](docs/auditoria.md).
 
-## Abrir el sitio
+## Abrir y mantener
 
-Descomprimí la carpeta completa y abrí [index.html](index.html). Podés entrar directamente a [consultar una estadía](reservar/index.html) o [consultar un evento](eventos/index.html?tipo=casamiento). La página, sus tipografías y sus imágenes se sirven en local. Se requiere conexión para navegar a WhatsApp, Instagram y Google Maps.
-
-Los enlaces funcionan al abrir los HTML desde el disco y bajo un servidor estático que resuelva `index.html` en cada carpeta. En HTTP, las rutas son `/`, `/reservar/` y `/eventos/`. Para una prueba local, ejecutá desde la raíz, si disponés de Python 3, `python -m http.server 8000 --bind 127.0.0.1` y abrí [localhost](http://127.0.0.1:8000/). No hace falta configurar un dominio.
-
-## Cloudflare Workers
-
-El archivo [wrangler.jsonc](wrangler.jsonc) configura el Worker `portaldelnevado`. Wrangler ejecuta `node build.mjs --cloudflare` y toma los archivos públicos de `dist/`. Esa carpeta se genera en cada compilación y queda fuera de Git. Los ZIP, las portadas archivadas, las pruebas y la documentación quedan fuera de la salida pública.
-
-Para verificar el paquete sin publicarlo, ejecutá `npx wrangler deploy --dry-run` desde la raíz. En Workers Builds, usá la raíz del repositorio y conservá `npx wrangler deploy` como comando de despliegue. El campo de compilación separado puede quedar vacío. Si la rama está conectada al despliegue automático, un push puede publicar el sitio. Revisá el acceso y los permisos de uso antes de hacerlo.
-
-## Recorrido para una presentación
-
-1. En la primera pantalla, usá las flechas o deslizá para recorrer el parque, la piscina y el salón.
-2. En «Dormí diferente», cambiá entre exterior, interior, cocina y entorno. Seguí con «Conocé el interior» y después «Entrá al domo». Podés salir, seguir bajando o consultar una estadía.
-3. En «Cada celebración tiene su lugar», elegí un evento. El enlace de consulta lleva la categoría al formulario. También se puede acceder a una consulta en blanco desde «Consultá por tu evento».
-4. Abrí la galería, elegí un filtro y probá el visor a pantalla completa.
-5. En cualquiera de las consultas, completá el formulario para ver el resumen. «Continuar por WhatsApp» abre un borrador en el número oficial. El visitante decide si lo envía. Para una presentación sin contactos externos, detenete antes de abrir WhatsApp.
-
-## Editar y regenerar
-
-La compilación usa Node.js 22 o posterior, sin paquetes adicionales. Para cambiar contenido, editá [src/content.mjs](src/content.mjs). Ejecutá desde la raíz del proyecto
+El proyecto es estático. Usá Node.js 22 para generar los archivos, sin instalar paquetes. Editá las fuentes y regenerá los HTML.
 
 ```sh
 node build.mjs
 node tests/consultas.mjs
+node build.mjs --cloudflare
+node tests/distribucion.mjs
 ```
 
-El primer comando escribe los tres HTML. El segundo comprueba fechas, mensajes y archivos enlazados. Los cambios manuales en los HTML generados se pierden al compilar. Para probar las interacciones, abrí [tests/navegador.html](tests/navegador.html) mediante el servidor local y esperá que el informe llegue a cinco recorridos. La prueba intercepta la apertura de WhatsApp.
+El primer comando actualiza [inicio](index.html), [estadías](reservar/index.html) y [eventos](eventos/index.html). Se pueden abrir desde el disco. El segundo comprueba fechas, mensajes, plantillas, enlaces y catálogo. El tercero **recrea la carpeta generada `dist/`**. El cuarto controla la lista de archivos, la integridad de las imágenes y los metadatos de esa distribución. Guardá los originales fuera de `dist/`.
 
-- [Arquitectura y edición](docs/etapa2.md)
-- [Inventario y procedencia de imágenes](docs/recursos.md)
-- [Pruebas y límites](docs/pruebas.md)
+Para revisar por HTTP, serví `dist/` en la interfaz local. Por ejemplo, con Python instalado, usá `python -m http.server 8000 --directory dist --bind 127.0.0.1`. Solo el entorno local de Wrangler reproduce también la página 404, las redirecciones y las cabeceras de Cloudflare. Podés usar `npx wrangler dev --local --ip 127.0.0.1` para esas comprobaciones. El simulacro `npx wrangler deploy --dry-run` prepara el paquete sin publicarlo.
 
-La entrega es estática. Los formularios funcionan con JavaScript. El calendario sirve para pedir fechas. Para conocer cupos, importes y condiciones hay que esperar la respuesta del complejo. No hay pagos ni almacenamiento de consultas. Los HTML tienen `noindex,nofollow`. Esta directiva no restringe el acceso al sitio. La propuesta queda en local y requiere autorización del titular antes de publicarse.
+Para los dos controles internos de navegador hace falta servir la raíz en otra dirección **solo local** después de compilar `dist/`. Con `python -m http.server 8001 --bind 127.0.0.1`, abrí [interacciones](http://127.0.0.1:8001/tests/navegador.html) y [resoluciones](http://127.0.0.1:8001/tests/responsive.html). Las pruebas usan las páginas de `dist/` e interceptan los borradores de WhatsApp. El sitio por sí mismo sí abre el canal real.
 
-Los documentos [direcciones](docs/direcciones.md), [imágenes](docs/imagenes.md), [verificación](docs/verificacion.md) y [DESIGN.md](DESIGN.md) describen la exploración de la primera etapa. El ZIP de distribución se limita a la dirección elegida. En el repositorio permanecen las otras dos pruebas de portada y el archivo independiente de la primera etapa.
+## Configuración para publicación
+
+[Wrangler](wrangler.jsonc) ejecuta `node build.mjs --cloudflare` y distribuye exclusivamente `dist/`. Las rutas son `/`, `/reservar/` y `/eventos/`. La carpeta del repositorio contiene material interno y nunca se debe usar como directorio público. Un push a una rama conectada puede activar un despliegue automático.
+
+- El modo predeterminado incluye `noindex,nofollow`, `X-Robots-Tag` y `robots.txt` restrictivo. No genera canónicas ni sitemap. La exclusión de buscadores no restringe el acceso de personas con el enlace.
+- Cuando se aprueben los pendientes de la [auditoría](docs/auditoria.md), configurá solo en el entorno de compilación público `SITE_ENV=production` y `SITE_URL` con el origen HTTPS definitivo, sin ruta. El build exige ambos datos para activar la indexación. Las versiones de revisión deben conservar `SITE_ENV` vacío. Verificá si el mismo artefacto se sirve desde dominios alternativos.
+- El modo público genera URLs absolutas para compartir, canónicas y mapa del sitio. Las consultas con `?tipo=` comparten la canónica de eventos. La página 404 permanece excluida. Verificá la vista previa real del enlace después de habilitar el dominio.
+
+## Archivos principales
+
+| Archivo | Responsabilidad |
+| --- | --- |
+| [Contenido](src/content.mjs) | Datos comerciales, teléfono único `place.mobile`, enlaces, servicios, eventos y catálogo |
+| [Portada](src/landing.mjs) y [consultas](src/forms.mjs) | Secciones, llamadas a la acción y controles |
+| [Plantilla](src/layout.mjs) y [SEO](src/seo.mjs) | Cabecera, iconos, estilos, rutas públicas y datos estructurados |
+| [Distribución](src/distribution.mjs) | Recursos permitidos, metadatos de copias de imágenes y página 404 |
+| [Interacciones](assets/sitio.js) y [calendario](assets/consulta.js) | Galería, menú, recorrido, mensajes y fechas en hora de Mendoza |
+| [Tarjeta](src/compartir.html) | Composición de marca para exportar a `assets/compartir/portal.png` a 1200 × 630 px |
+
+Las imágenes actuales son recreaciones. Consultá [inventario y procedencia](docs/recursos.md) y [mapa de sustitución](docs/auditoria.md#e-material-audiovisual-pendiente-de-reemplazo). La documentación histórica de diseño, los ZIP y [archivos de la etapa inicial](docs/archivo/) quedan fuera del sitio. Los informes previos de pruebas y las capturas antiguas documentan las etapas anteriores.

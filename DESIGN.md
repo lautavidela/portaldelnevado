@@ -1,6 +1,6 @@
 ---
 name: "Portal del Nevado"
-description: "Tres portadas en evaluación para la etapa 1."
+description: "Archivo de identidad inicial. La portada aprobada es Escape en los Domos."
 colors:
   pine: "#243d32"
   paper: "#f6f2e7"
@@ -94,6 +94,8 @@ components:
 ---
 
 # Portal del Nevado · Etapa 1
+
+Documento histórico. La dirección Domos quedó aprobada y es la única portada pública. Las variantes de Experiencia y Eventos se conservan como antecedentes. Ver [sitio vigente](README.md).
 
 ## Overview
 

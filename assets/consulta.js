@@ -24,8 +24,8 @@
     return ''
   }
   function draft(place,data){
-    const lines=[`¡Hola, ${place}! Quisiera consultar ${data.type?'por un evento en el salón':'por una estadía en un domo'}.`]
-    if(data.person) lines.push('Mi nombre es '+data.person+'.')
+    const lines=[`¡Hola, ${place}! Vi su página y quisiera consultar ${data.type?'por el salón de eventos':'por una estadía en los domos'}.`]
+    if(data.person) lines.push('Mi nombre es '+data.person.replace(/\.$/,'')+'.')
     if(data.type){
       lines.push('Tipo de evento: '+data.type)
       if(data.date) lines.push('Fecha estimada: '+display(data.date))
@@ -100,7 +100,7 @@
         list.append(el)
       }
       days.replaceChildren(list)
-      if(focus) days.querySelector('[tabindex="0"]')?.focus({preventScroll:true})
+      if(focus) days.querySelector('[tabindex="0"]')?.focus()
     }
     function edit(key){
       editing=key
@@ -172,6 +172,10 @@
   }
   function update(){
     error.textContent=''
+    for(const input of form.querySelectorAll('input[type=number]')){
+      const invalid=input.value!=='' && (!/^\d+$/.test(input.value) || !Number.isSafeInteger(input.valueAsNumber))
+      input.setCustomValidity(invalid?'Ingresá una cantidad entera, solo con números.':'')
+    }
     const d=read()
     if(!calendar){
       summary.textContent=[d.type,d.date&&display(d.date),field('guests').validity.valid&&quantity(+d.guests,'invitado','invitados')].filter(Boolean).join(' · ')

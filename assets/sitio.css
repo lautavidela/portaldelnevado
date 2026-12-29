@@ -21,6 +21,7 @@ figure,h3,dl,dd { margin:0 }
 .nav.fixed .nav__bar { height:var(--fixed) }
 .nav.fixed .contact { color:var(--paper); background:var(--pine) }
 .nav.fixed .contact:hover { background:#3b5947 }
+.menu-contact a { display:inline-grid; align-items:center; min-height:44px }
 .progress::before { transition:width .6s var(--ease) }
 .landscape img, .room img, #occasion img, .enlargement img { position:absolute; inset:0 }
 .domos .landscape img[data-subject=piscina] { object-position:28% 65%; filter:brightness(.81) }
@@ -217,6 +218,9 @@ main .leisure .mo-ph__head { display:flex; gap:12px 32px; align-items:last basel
 .mosaic button svg { position:absolute; right:15px; bottom:15px; color:var(--paper); background:#1521178a; padding:11px; width:44px; height:44px; border-radius:50%; opacity:0; transition:opacity .3s }
 .mosaic button:is(:hover,:focus-visible) img { transform:scale(1.045) }
 .mosaic button:is(:hover,:focus-visible) svg { opacity:1 }
+@media (hover:none) {
+  .mosaic button svg { opacity:1; width:34px; height:34px; padding:8px; bottom:10px; right:10px }
+}
 .collection-bottom { display:flex; align-items:center; gap:14px 30px; font-size:14px; margin-top:24px; flex-wrap:wrap }
 .collection-bottom .disclosure { margin-right:auto; color:#596456 }
 #photos-dialog {
@@ -226,7 +230,7 @@ main .leisure .mo-ph__head { display:flex; gap:12px 32px; align-items:last basel
 #photos-dialog[open] { display:grid }
 #photos-dialog .close { top:16px; right:16px; z-index:2; background:#13221cb8 }
 #photos-dialog .close:hover { background:var(--ink) }
-.enlargement { position:relative; min-height:0 }
+.enlargement { position:relative; min-height:0; display:grid; place-items:center; text-align:center }
 .enlargement img { width:100%; height:100%; object-fit:contain }
 .film { display:flex; justify-content:space-between; gap:24px; align-items:center }
 .film small { color:#dedbcc }

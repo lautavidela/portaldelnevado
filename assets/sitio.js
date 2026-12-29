@@ -9,6 +9,8 @@
   const modal = one('#photos-dialog')
   const nav = one('.nav')
   const toggle = one('.nav__toggle')
+  const year = one('#year')
+  year.textContent = new Intl.DateTimeFormat('es-AR',{timeZone:year.dataset.zone,year:'numeric'}).format()
   const path = url => location.protocol === 'file:' ? url : url.replace(/index\.html(?=\?|#|$)/,'')
   all('a[href*="index.html"]').forEach(a => a.setAttribute('href',path(a.getAttribute('href'))))
   window.addEventListener('load',async () => {
@@ -22,7 +24,14 @@
   })
   menu.addEventListener('close',() => toggle.setAttribute('aria-expanded','false'))
   all('dialog').forEach(el => one('[data-close]',el).onclick = () => el.close())
-  all('a',menu).forEach(a => a.addEventListener('click',() => menu.close()))
+  all('a',menu).forEach(a => a.addEventListener('click',() => {
+    menu.close()
+    if(a.hash) {
+      const target = one(a.hash)
+      target.tabIndex = -1
+      target.focus({preventScroll:true})
+    }
+  }))
   matchMedia('(min-width:881px)').addEventListener('change',e => {
     if(e.matches) menu.close()
   })
@@ -40,7 +49,15 @@
     pending.set(frame,next)
     next.src = frame.classList.contains('enlargement') ? gallery[key].full : gallery[key].src
     try { await next.decode() }
-    catch { if(!next.naturalWidth) return }
+    catch {
+      if(!next.naturalWidth){
+        if(frame===one('.enlargement') && pending.get(frame)===next) {
+          frame.setAttribute('role','status')
+          frame.textContent='No pudimos cargar la imagen. Probá pasar a la siguiente o volver a abrirla.'
+        }
+        return
+      }
+    }
     if(pending.get(frame)!==next) return
     const old = one('img',frame)
     if(frame.closest('.hero')) {
@@ -70,6 +87,7 @@
       start = null
       if(Math.abs(dx)>46 && Math.abs(dx)>Math.abs(dy)*1.4) go(dx<0?1:-1)
     },{passive:true})
+    element.addEventListener('touchcancel',()=>{ start=null },{passive:true})
   }
   function controls(scope,go){
     one('[rel=next]',scope).onclick = () => go(1)
@@ -103,6 +121,17 @@
       await img.decode().catch(()=>{})
     }
   })
+
+  // El recorte de las fotos superpuestas puede retrasar la carga nativa hasta la transición.
+  const leisure=one('#experiencia')
+  if('IntersectionObserver' in window){
+    const prepare=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting)) return
+      all('img',leisure).forEach(img=>{img.loading='eager'})
+      prepare.disconnect()
+    },{rootMargin:'100% 0px'})
+    prepare.observe(leisure)
+  }
 
   const fine=matchMedia('(hover:hover) and (pointer:fine)')
   function move(x,y){
@@ -176,7 +205,7 @@
     })
     one('#quantity').textContent=group.length+' imágenes'
     more.hidden=expanded || group.length<=6
-    if(expanded) group[6]?.focus({preventScroll:true})
+    if(expanded) group[6]?.focus()
   }
   filter('todas')
   select('[data-filter]',(_,btn)=>filter(btn.dataset.filter))
@@ -194,10 +223,17 @@
     changePhoto(0)
   })
   controls(modal,changePhoto)
-  modal.onclose=()=>frame.replaceChildren()
+  modal.onclose=()=>{
+    if(modal.open) return
+    pending.delete(frame)
+    frame.replaceChildren()
+  }
   document.addEventListener('keydown',e=>{
     if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||menu.open) return
-    if(e.key==='Escape' && !modal.open && !inside.hidden && crossing.contains(document.activeElement)) return switchSide()
+    if(e.key==='Escape' && !modal.open && !inside.hidden){
+      const rect=crossing.getBoundingClientRect()
+      if(crossing.contains(document.activeElement) || (rect.top<innerHeight/2 && rect.bottom>innerHeight/2)) return switchSide()
+    }
     const delta=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
     if(!delta) return
     if(modal.open) changePhoto(delta)

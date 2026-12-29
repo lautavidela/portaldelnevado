@@ -1,0 +1,55 @@
+﻿
+perf dist/index.html @ 1440px
+  PASS  host CPU load (before/after)               7/19 %         
+  WARN  total transfer                             2439.1 KiB     html 8.5K  css 16.1K  js 16.1K  font 95.2K  img 2293.7K  other 9.5K
+  PASS  requests                                   30             21 by load
+  WARN  images bytes                               2293.7 KiB     13 files
+  PASS  largest image                              299.4 KiB      fotos/escape.webp
+  PASS  JS parsed                                  40 KiB         6 files, 16.1K gz
+  PASS  CSS                                        16.1 KiB       5 files
+  PASS  font families                              2              Work Sans, Cormorant Garamond
+  PASS  font files                                 3              95.2K
+  PASS  font bytes                                 95.2 KiB       
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              5 marked lazy in the page source, set eager by system.js once the page has loaded
+  WARN  oversized images (natural > 2.2x shown)    1              jacuzzi-web.webp 748px for 309
+  WARN  upscaled images (natural < 0.75x shown)    1              piscina-web.webp 748px for 1293
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 1, , max 0ms
+  PASS  blocking time                              0 ms           runs 1,  ms; at load 0ms
+  PASS  FCP (CPU, relative)                        192 ms         
+  PASS  LCP (CPU, relative)                        192 ms         img.hero__bg
+  PASS  layout shift                               0.000          at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                13.8 screens   DOM 533 nodes
+
+perf dist/index.html @ 390px
+  PASS  host CPU load (before/after)               7/19 %         
+  WARN  total transfer                             2076 KiB       html 8.5K  css 16.1K  js 16.1K  font 95.2K  img 1931.6K  other 8.5K
+  PASS  requests                                   30             20 by load
+  WARN  images bytes                               1931.6 KiB     14 files
+  PASS  largest image                              299.4 KiB      fotos/escape.webp
+  PASS  JS parsed                                  40 KiB         6 files, 16.1K gz
+  PASS  CSS                                        16.1 KiB       5 files
+  PASS  font families                              2              Work Sans, Cormorant Garamond
+  PASS  font files                                 3              95.2K
+  PASS  font bytes                                 95.2 KiB       
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              5 marked lazy in the page source, set eager by system.js once the page has loaded
+  WARN  oversized images (natural > 2.2x shown)    3              escape.webp 1586px for 390; puerta-web.webp 1672px for 390; celebrar-web.webp 1536px for 390
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 1              runs 1, , max 69ms
+  PASS  blocking time                              19 ms          runs 1,  ms; at load 19ms
+  PASS  FCP (CPU, relative)                        176 ms         
+  PASS  LCP (CPU, relative)                        176 ms         h1
+  PASS  layout shift                               0.000          at load 0.000
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                13.6 screens   DOM 533 nodes
+
+SUMMARY dist/index.html: 0 FAIL, 7 WARN  -> WARN

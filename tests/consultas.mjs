@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import {readFileSync,existsSync} from 'node:fs'
+import {readFileSync,existsSync,statSync} from 'node:fs'
 import {resolve,dirname} from 'node:path'
-import {place, gallery, events, routes} from '../src/content.mjs'
+import {place, gallery, events, routes, contact} from '../src/content.mjs'
+import {metadata, publicOrigin, searchFiles} from '../src/seo.mjs'
 import api from '../assets/consulta.js'
 const {todayIn, nights, dateError, monthAt, addDays, toWhatsApp} = api
 
@@ -53,11 +54,14 @@ test('las rutas finales, las anclas y los recursos se resuelven localmente',()=>
   for(const {src} of Object.values(gallery)) assert.ok(existsSync(src),src)
   for(const file of Object.values(routes)){
     const html=readFileSync(file,'utf8')
-    assert.match(html,/name="robots" content="noindex,nofollow"/)
+    const live=existsSync('sitemap.xml')
+    assert.ok(html.includes(`name="robots" content="${live?'index,follow':'noindex,nofollow'}"`))
+    assert.equal(html.includes('rel="canonical"'),live)
     for(const [,raw] of html.matchAll(/(?:href|src)="([^"]*)"/g)){
       if(/^https?:|^tel:/.test(raw)) continue
       const [ref,id]=raw.split('#')
-      const target=ref?resolve(dirname(file),ref.split('?')[0]):file
+      const path=ref?resolve(dirname(file),ref.split('?')[0]):file
+      const target=statSync(path).isDirectory()?resolve(path,'index.html'):path
       assert.ok(existsSync(target),file+' → '+target)
       if(id) assert.ok(readFileSync(target,'utf8').includes('id="'+id+'"'),raw)
     }
@@ -70,10 +74,62 @@ test('las rutas finales, las anclas y los recursos se resuelven localmente',()=>
 test('las copias locales de los módulos para disco coinciden con las fuentes',()=>{
   const html=readFileSync(routes.home,'utf8')
   const modules=[...html.matchAll(/data:text\/javascript;base64,([A-Za-z0-9+/=]+)/g)]
-  assert.equal(modules.length,3)
   const names=['lib','word-highlight/moment','photo-chapters/moment']
+  if(existsSync('robots.txt')){
+    assert.equal(modules.length,0)
+    for(const name of names) assert.ok(existsSync('assets/moments/'+name+'.js'))
+    for(const file of ['motion/motion','moments/moments']) assert.ok(html.includes(`type="module" src="assets/${file}.js"`))
+    return
+  }
+  assert.equal(modules.length,3)
   for(const [i,name] of names.entries()){
     assert.deepEqual(Buffer.from(modules[i][1],'base64'),readFileSync('assets/moments/'+name+'.js'))
+  }
+})
+
+test('contactos, consultas y marca',()=>{
+  assert.equal(place.phone,'2625-668100')
+  assert.equal(place.whatsapp,'https://wa.me/5492625668100')
+  for(const [intent,needle] of [['general','complejo'],['stay','domos'],['event','salón']]){
+    const url=new URL(contact(intent))
+    assert.equal(url.origin+url.pathname,place.whatsapp)
+    assert.ok(url.searchParams.get('text').includes(needle))
+  }
+  const html=readFileSync(routes.home,'utf8')
+  const entity=JSON.parse(html.match(/application\/ld\+json">([^<]+)</)[1])
+  assert.equal(entity.telephone,'+'+place.mobile)
+  assert.equal(entity.hasMap,place.maps)
+  assert.deepEqual(entity.sameAs,[place.instagram])
+  assert.ok(html.includes('Todos los derechos reservados.'))
+  for(const file of Object.values(routes)){
+    const page=readFileSync(file,'utf8')
+    assert.doesNotMatch(page,/no oficial|propuesta|localhost|prototipo|lorem ipsum|href="#?"|alert\(/i)
+    assert.ok(page.includes(place.notice))
+    for(const [,href] of page.matchAll(/href="(https?:[^"]+)"/g)){
+      if(href.startsWith('https://wa.me/')) assert.equal(href,contact(file===routes.stay?'stay':file===routes.event?'event':'general'))
+      else assert.ok([place.instagram,place.maps].includes(href)||page.includes('rel="canonical" href="'+href+'"'))
+    }
+  }
+})
+
+test('indexación solo con entorno y dominio, canónicas, tarjeta y sitemap',()=>{
+  const env={SITE_ENV:'production'}
+  assert.equal(publicOrigin({SITE_URL:'https://example.org'}),'')
+  assert.deepEqual(Object.keys(searchFiles('')),['robots.txt'])
+  for(const SITE_URL of ['', 'https://localhost','http://example.org','https://example.org/a','https://demo.workers.dev','https://a:b@example.org','https://example.org/?a']){
+    assert.throws(()=>publicOrigin({...env,SITE_URL}))
+  }
+  // Origen reservado para este ensayo en memoria. Nunca se escribe en el sitio.
+  const origin=publicOrigin({...env,SITE_URL:'https://example.org/'})
+  const files=searchFiles(origin)
+  assert.match(files['robots.txt'],/Allow: \/\nSitemap:/)
+  for(const [type,path] of [['','/'],['estadia','/reservar/'],['salon','/eventos/']]){
+    const head=metadata(type,origin)
+    assert.ok(head.includes(`rel="canonical" href="${origin+path}"`))
+    assert.ok(head.includes(`property="og:url" content="${origin+path}"`))
+    assert.equal(head.split(origin+'/assets/compartir/portal.png').length,3)
+    assert.ok(files['sitemap.xml'].includes(`<loc>${origin+path}</loc>`))
+    assert.doesNotMatch(metadata(type,''),/canonical|og:url|example\.org/)
   }
 })
 test('el catálogo, las vistas ampliadas y los selectores están completos',()=>{

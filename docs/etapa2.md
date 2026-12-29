@@ -1,4 +1,6 @@
-# Estructura del sitio
+# Estructura histórica de la segunda etapa
+
+Este registro describe la entrega anterior. Para editar o compilar el sitio vigente, consultá la [guía actual](../README.md) y la [auditoría](auditoria.md).
 
 ## Dirección elegida
 

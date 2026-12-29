@@ -1,0 +1,15 @@
+﻿
+== dist/index.html  (372 words)  0 FAIL, 0 WARN
+  INFO copy-rhythm          19 sentences, mean 13.7 words, spread 8.9, 21% of 4 words or fewer
+
+== dist/reservar/index.html  (104 words)  0 FAIL, 0 WARN
+
+== dist/eventos/index.html  (82 words)  0 FAIL, 0 WARN
+
+== dist/404.html  (19 words)  0 FAIL, 0 WARN
+
+== across files: the first headings side by side
+  index.html: Portal del Nevado
+  reservar/index.html: Una pausa en Mendoza
+  eventos/index.html: Celebrá a tu manera
+  404.html: No encontramos esta página

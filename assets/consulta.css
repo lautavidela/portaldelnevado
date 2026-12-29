@@ -41,7 +41,7 @@ select { padding-right:18px; text-overflow:ellipsis }
 textarea { resize:vertical; min-height:45px }
 .counts,.extras,.event-info { display:grid; gap:24px; grid-template-columns:repeat(3,minmax(0,1fr)) }
 .extras { grid-template-columns:minmax(0,2fr) minmax(0,3fr) }
-.event-info { grid-template-columns:1fr 1fr }
+.event-info { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:end }
 #summary { font-size:15px; font-weight:500; line-height:1.5; text-wrap:pretty }
 #summary:empty,#error:empty { display:none }
 #error { color:#8b2614; font-weight:500 }
@@ -76,9 +76,10 @@ button:disabled { cursor:default }
 .days button { min-height:40px; position:relative; isolation:isolate; font-size:15px; border-radius:60px }
 .days button[aria-current] { text-decoration:underline; text-underline-offset:4px; font-weight:600 }
 .days .between { background:var(--wash); border-radius:0 }
-.days button:is(:enabled:hover,:focus-visible) { background:#d3d9c5 }
+.days button:not([aria-pressed=true]):is(:enabled:hover,:focus-visible) { background:#d3d9c5 }
 .days button[aria-pressed=true] { opacity:1; color:var(--paper); background:var(--pine); font-weight:550 }
-.days button:focus-visible { outline-offset:-4px; outline:1px solid currentColor }
+.days button:focus-visible { outline-offset:-4px; outline:2px solid currentColor }
+.days button:disabled[aria-pressed=true] { opacity:1; color:var(--paper) }
 @keyframes settle { from {opacity:.4; transform:translateY(14px)} }
 @media(min-width:1550px) {
   .sheet { padding-block:54px }

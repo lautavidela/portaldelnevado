@@ -1,4 +1,4 @@
-import {place, navigation, routes, services, filters, gallery, slides, spaces, chapters, events} from './content.mjs'
+import {place, contact, navigation, routes, services, filters, gallery, slides, spaces, chapters, events} from './content.mjs'
 import {head, icon, external, brand, button, link, eagle, sun, photo, choreography} from './layout.mjs'
 
 // Cada copia del sello tiene su propia referencia SVG en el documento.
@@ -40,7 +40,7 @@ const hero = `<section class="hero hero--place domos" data-enter aria-labelledby
     <div class="edge">
       <a class="location" href="${place.maps}" ${external} title="${address} · Google Maps" aria-label="${place.city}. Ver ${place.street} en Google Maps">${icon('pin')}<span>${place.city}</span></a>
       <nav class="compare" aria-label="Escenas del complejo">
-        <span class="count" aria-label="Escena 1 de 3">01<span class="progress" style="--step:1"></span>03</span>
+        <span class="count" role="img" aria-label="Escena 1 de 3">01<span class="progress" style="--step:1"></span>03</span>
         ${arrows('Escena')}
       </nav>
     </div>
@@ -67,7 +67,7 @@ const accommodation = `<section class="section paper lodging" id="domos" aria-la
       <div class="space-tabs" role="group" aria-label="Vistas del domo">${spaces.map(([label],i)=>`<button aria-pressed="${!i}" aria-controls="vista" data-view="${i}">${label}</button>`).join('')}</div>
     </div>
     <div id="vista">
-      <figure class="room">${photo(spaces[0][1],'')}</figure>
+      <figure class="room">${photo(spaces[0][1],'(max-width:700px) 135vw, max(55vw, 865px)')}</figure>
       <div class="details">
         <div aria-live="polite" aria-atomic="true"><h3>${spaces[0][2]}</h3><p>${spaces[0][3]}</p></div>
         <dl id="comodidades">
@@ -82,14 +82,14 @@ const accommodation = `<section class="section paper lodging" id="domos" aria-la
 
 const portal = `<section class="section crossing" id="recorrido" aria-labelledby="portal">
   <div class="approach">${photo('puerta','')}</div>
-  <div class="threshold">${photo('interior','')}</div>
+  <div class="threshold">${photo('interior','max(100vw, 74svh)')}</div>
   <div class="cross-info">
     <h2 id="portal">Entrá al <em>domo</em></h2>
     <button class="btn btn--primary" id="enter" aria-expanded="false" aria-controls="inside">Entrá al domo ${icon('arrow')}</button>
-    <div id="inside" hidden>${button(routes.stay,'Reservá tu escapada')}${link('#comodidades','Ver comodidades')}</div>
-    <p class="disclosure">Recorrido ilustrativo · Recreación con IA</p>
+    <div id="inside" hidden>${button(routes.stay,'Consultá disponibilidad')}${link('#comodidades','Ver comodidades')}</div>
+    <p class="disclosure">Recreación digital del domo</p>
   </div>
-  <noscript>${photo('interior')}${link(routes.stay,'Reservá tu escapada')}</noscript>
+  <noscript>${link(routes.stay,'Consultá disponibilidad')}</noscript>
 </section>`
 
 const experience = `<section class="section paper leisure" data-moment="photo-chapters" id="experiencia" aria-labelledby="pause">
@@ -97,7 +97,7 @@ const experience = `<section class="section paper leisure" data-moment="photo-ch
     <div class="mo-ph__head"><h2 id="pause">El placer de <em>no hacer nada</em></h2>${link(routes.stay,'Consultá tu estadía')}</div>
     <ol class="mo-ph__list">${chapters.map(([label,keys,copy])=>`
       <li class="mo-ph__ch">
-        <figure class="mo-ph__pic">${keys.map(k=>photo(k,keys.length>1?'(max-width:700px) 65vw, 50vw':'')).join('')}</figure>
+        <figure class="mo-ph__pic">${keys.map(k=>photo(k,keys.length>1?'(max-width:700px) 65vw, 45vw':'(max-width:700px) max(90vw, 90svh), 90vw')).join('')}</figure>
         <h3>${label}</h3><p>${copy}</p>
       </li>`).join('')}
     </ol>
@@ -109,7 +109,7 @@ const celebration = `<section class="section banquet" id="eventos" aria-labelled
   <div class="wrap">
     ${sun}
     <h2 id="salon">Momentos <span>que quedan</span> <em>para siempre</em></h2>
-    <p>El parque para recibir a tus invitados y el salón para seguir la fiesta. Celebrá con la familia, amigos o tu equipo de trabajo.</p>
+    <p>Recibí a tus invitados en el parque y seguí la fiesta en el salón. Celebrá con tu familia, tus amigos o tu equipo de trabajo.</p>
     ${button(routes.event,'Consultá por tu evento')}
     ${link('#celebraciones','Ver tipos de eventos')}
   </div>
@@ -122,7 +122,7 @@ const types = `<section class="section paper parties" id="celebraciones" aria-la
       ${events.map(([slug,label],i)=>`<button data-event="${slug}" aria-pressed="${!i}" aria-controls="occasion">${label} ${icon('arrow')}</button>`).join('')}
     </div>
     <div id="occasion">
-      <figure>${photo(events[0][3],'')}</figure>
+      <figure>${photo(events[0][3],'(max-width:700px) 135vw, max(57vw, 540px)')}</figure>
       <p aria-live="polite">${events[0][4]}</p>
       ${link(routes.event+'?tipo='+events[0][0],'Consultar por este evento')}
     </div>
@@ -139,7 +139,7 @@ const collection = `<section class="section paper collection" id="galeria" aria-
       ${Object.entries(filters).map(([key,label])=>`<button data-filter="${key}" aria-pressed="${key==='todas'}">${label}</button>`).join('')}
     </div>
     <div class="mosaic">
-      ${Object.keys(gallery).map(k=>`<button data-key="${k}" aria-haspopup="dialog" aria-label="Ampliar imagen. ${gallery[k].alt}">${photo(k,['escape','piscina','ceremonia','salon','celebrar','puerta'].includes(k)?'':'(max-width:700px) 95vw, 48vw')}${icon('expand')}</button>`).join('')}
+      ${Object.keys(gallery).map(k=>`<button data-key="${k}" aria-haspopup="dialog" aria-label="Ampliar imagen. ${gallery[k].alt}">${photo(k,'(max-width:700px) 90vw, 52vw')}${icon('expand')}</button>`).join('')}
     </div>
     <div class="collection-bottom"><p class="disclosure">${place.notice}</p>
       <span aria-live="polite" id="quantity"></span>
@@ -158,8 +158,8 @@ const lightbox = `<dialog id="photos-dialog" aria-label="Galería de imágenes">
 const choice = `<section class="section choice paper" aria-labelledby="choose">
   <h2 id="choose">Tu próxima escapada <em>empieza acá</em></h2>
   <div class="duet">
-    <a href="${routes.stay}">${photo('interior','')}<span>Quiero <em>desconectar</em> ${icon('arrow')}</span></a>
-    <a href="${routes.event}">${photo('salon','')}<span>Quiero <em>celebrar</em> ${icon('arrow')}</span></a>
+    <a href="${routes.stay}">${photo('interior','(max-width:700px) 100vw, 55vw')}<span>Quiero <em>desconectar</em> ${icon('arrow')}</span></a>
+    <a href="${routes.event}">${photo('salon','(max-width:700px) max(100vw, 65svh), 62vw')}<span>Quiero <em>celebrar</em> ${icon('arrow')}</span></a>
   </div>
 </section>`
 
@@ -168,7 +168,7 @@ const location = `<section class="section farewell" id="encontranos" aria-labell
     ${seal('cierre')}
     <h2 id="goodbye">Nos vemos en <em>Portal del Nevado</em></h2>
     <p>${place.street}<br>${place.city}, ${place.country}</p>
-    <div><a class="btn btn--primary" href="${place.maps}" ${external}>Cómo llegar ${icon('external')}</a> ${link(place.whatsapp,'WhatsApp',external)}</div>
+    <div><a class="btn btn--primary" href="${place.maps}" ${external}>Cómo llegar ${icon('external')}</a> ${link(contact(),'WhatsApp',external)}</div>
   </div>
 </section>`
 
@@ -182,13 +182,13 @@ const footer = `<footer>
       ${phone}
     </address>
     <div class="colophon">
-      <p>${place.notice}</p>${link(place.instagram,'Instagram',external)}${link(place.whatsapp,'WhatsApp',external)}
+      <p>© <span id="year" data-zone="${place.zone}">${new Intl.DateTimeFormat('es-AR',{timeZone:place.zone,year:'numeric'}).format()}</span> ${place.name}. Todos los derechos reservados.</p>${link(place.instagram,'Instagram',external)}${link(contact(),'WhatsApp',external)}
     </div>
   </div>
 </footer>`
 export function landing(){
   const data = JSON.stringify({gallery, slides, spaces, events}).replaceAll('<','\\u003c')
-  return `${head(place.category+' en '+place.city,'Hospedate en un domo entre árboles o celebrá en nuestro salón de eventos en '+place.city+'.')}
+  return `${head()}
 <body>
   ${masthead}
   <main id="top" tabindex="-1">

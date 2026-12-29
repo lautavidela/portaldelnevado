@@ -28,7 +28,7 @@ La dirección elegida es Escape en los Domos. La página integra dos recorridos,
 
 ## Brand Commitments
 
-Águila blanca de alas extendidas y nombre Portal del Nevado. Voseo argentino. Preservar la portada elegida y dar protagonismo al alojamiento y al salón. Identificar la propuesta no oficial y las imágenes ilustrativas.
+Águila blanca de alas extendidas y nombre Portal del Nevado. Voseo argentino. Preservar la portada aprobada y dar protagonismo al alojamiento y al salón. Hablar desde el establecimiento e identificar las recreaciones digitales mientras estén en uso. La reserva se confirma en contacto directo con el complejo.
 
 ## Evidence on Hand
 
