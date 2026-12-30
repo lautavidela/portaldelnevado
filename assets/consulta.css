@@ -9,7 +9,7 @@ body {
   isolation:isolate; padding:clamp(26px,3.2vw,64px); position:sticky; top:0; height:100svh;
   display:flex; flex-direction:column; justify-content:space-between; gap:24px; color:#fffcf3; background:#2a362a;
 }
-.cover>img,.cover::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:74% center; z-index:-2 }
+.cover>img,.cover::after { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:25% center; z-index:-2 }
 .cover::after { content:""; background:linear-gradient(#0d1e297a,transparent 39%,#0a171411 54%,#04150fe6); z-index:-1 }
 [data-page=salon] .cover::after { background:linear-gradient(#2412078a,transparent 40%,#2d190e18 54%,#241106de) }
 [data-page=salon] .cover>img { object-position:55% center }
@@ -105,7 +105,7 @@ button:disabled { cursor:default }
 @media(max-width:900px) {
   .inquiry { display:block }
   .cover { position:relative; height:auto; min-height:clamp(248px,37svh,400px); padding:26px var(--gutter); justify-content:space-between }
-  .cover>img { object-position:77% 58% }
+  .cover>img { object-position:25% 32% }
   .cover-title { padding:0; text-shadow:0 2px 14px #1409007a }
   [data-page=salon] .cover::after { background:linear-gradient(#241207a8,#2d190e6e 42%,#241106df) }
   .cover h1 { font-size:clamp(46px,8vw,72px) }

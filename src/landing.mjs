@@ -1,4 +1,4 @@
-import {place, contact, navigation, routes, services, filters, gallery, slides, spaces, chapters, events} from './content.mjs'
+import {place, contact, navigation, routes, services, filters, gallery, images, mobileCover, slides, spaces, chapters, events} from './content.mjs'
 import {head, icon, external, brand, button, link, eagle, sun, photo, choreography} from './layout.mjs'
 
 // Cada copia del sello tiene su propia referencia SVG en el documento.
@@ -29,7 +29,7 @@ const masthead = `<header class="nav">
 </dialog>`
 
 const hero = `<section class="hero hero--place domos" data-enter aria-labelledby="heading" aria-roledescription="carrusel">
-  <picture class="landscape">${photo(slides[0][0],'','',true).replace('<img ','<img class="hero__bg" data-depth="1" ')}</picture>
+  <picture class="landscape"><source media="(max-width:700px)" srcset="${mobileCover}">${photo(slides[0][0],'','',true).replace('<img ','<img class="hero__bg" data-depth="1" ')}</picture>
   <div class="wrap">
     <div class="hero-text">
       ${sun}
@@ -49,14 +49,13 @@ const hero = `<section class="hero hero--place domos" data-enter aria-labelledby
 
 const intro = `<section class="section statement paper" data-moment="word-highlight">
   <div class="wrap">
-    <div class="portrait grove">${photo('agua','(max-width:700px) 50vw, 25vw')}</div>
+    <div class="portrait grove">${photo('presentacion-parque','(max-width:700px) max(88vw, 340px), 40vw')}</div>
     <div class="invitation">
       <div class="seal">${seal('intro')}</div>
       <h2>Un lugar para <em>desconectar</em></h2>
       <p class="mo-wh__text">Abrí las cortinas del domo. Hay tiempo para un mate en el parque, una tarde de piscina o una mesa larga para <strong>celebrar juntos.</strong></p>
     </div>
-    <div class="portrait table">${photo('mesas','(max-width:700px) 42vw, 20vw')}</div>
-    <p class="disclosure">${place.notice}</p>
+    <div class="portrait table">${photo('presentacion-05','(max-width:700px) 42vw, 20vw')}</div>
   </div>
 </section>`
 
@@ -87,7 +86,7 @@ const portal = `<section class="section crossing" id="recorrido" aria-labelledby
     <h2 id="portal">Entrá al <em>domo</em></h2>
     <button class="btn btn--primary" id="enter" aria-expanded="false" aria-controls="inside">Entrá al domo ${icon('arrow')}</button>
     <div id="inside" hidden>${button(routes.stay,'Consultá disponibilidad')}${link('#comodidades','Ver comodidades')}</div>
-    <p class="disclosure">Recreación digital del domo</p>
+    <p class="disclosure">Dos vistas del domo, desde el exterior y el interior</p>
   </div>
   <noscript>${link(routes.stay,'Consultá disponibilidad')}</noscript>
 </section>`
@@ -97,7 +96,7 @@ const experience = `<section class="section paper leisure" data-moment="photo-ch
     <div class="mo-ph__head"><h2 id="pause">El placer de <em>no hacer nada</em></h2>${link(routes.stay,'Consultá tu estadía')}</div>
     <ol class="mo-ph__list">${chapters.map(([label,keys,copy])=>`
       <li class="mo-ph__ch">
-        <figure class="mo-ph__pic">${keys.map(k=>photo(k,keys.length>1?'(max-width:700px) 65vw, 45vw':'(max-width:700px) max(90vw, 90svh), 90vw')).join('')}</figure>
+        <figure class="mo-ph__pic">${photo(keys[0], '(max-width:700px) max(90vw, 90svh), 90vw')}</figure>
         <h3>${label}</h3><p>${copy}</p>
       </li>`).join('')}
     </ol>
@@ -105,7 +104,7 @@ const experience = `<section class="section paper leisure" data-moment="photo-ch
 </section>`
 
 const celebration = `<section class="section banquet" id="eventos" aria-labelledby="salon">
-  ${photo('celebrar','')}
+  ${photo('jardin','')}
   <div class="wrap">
     ${sun}
     <h2 id="salon">Momentos <span>que quedan</span> <em>para siempre</em></h2>
@@ -129,6 +128,11 @@ const types = `<section class="section paper parties" id="celebraciones" aria-la
   </div>
 </section>`
 
+// El ancho de descarga debe cubrir también el alto de los recortes verticales.
+const tileSizes = index => {
+  const columns = [64, 72, 71, 46, 44, 90]
+  return '(max-width:700px) max(96vw, 400px), '+columns[index%6]+'vw'
+}
 const collection = `<section class="section paper collection" id="galeria" aria-labelledby="photos">
   <div class="wrap">
     <div class="title-row">
@@ -139,7 +143,7 @@ const collection = `<section class="section paper collection" id="galeria" aria-
       ${Object.entries(filters).map(([key,label])=>`<button data-filter="${key}" aria-pressed="${key==='todas'}">${label}</button>`).join('')}
     </div>
     <div class="mosaic">
-      ${Object.keys(gallery).map(k=>`<button data-key="${k}" aria-haspopup="dialog" aria-label="Ampliar imagen. ${gallery[k].alt}">${photo(k,'(max-width:700px) 90vw, 52vw')}${icon('expand')}</button>`).join('')}
+      ${Object.keys(gallery).map((k,i)=>`<button data-key="${k}" aria-haspopup="dialog" aria-label="Ampliar imagen. ${gallery[k].alt}">${photo(k, tileSizes(i))}${icon('expand')}</button>`).join('')}
     </div>
     <div class="collection-bottom"><p class="disclosure">${place.notice}</p>
       <span aria-live="polite" id="quantity"></span>
@@ -158,7 +162,7 @@ const lightbox = `<dialog id="photos-dialog" aria-label="Galería de imágenes">
 const choice = `<section class="section choice paper" aria-labelledby="choose">
   <h2 id="choose">Tu próxima escapada <em>empieza acá</em></h2>
   <div class="duet">
-    <a href="${routes.stay}">${photo('interior','(max-width:700px) 100vw, 55vw')}<span>Quiero <em>desconectar</em> ${icon('arrow')}</span></a>
+    <a href="${routes.stay}">${photo('ocaso','(max-width:700px) 100vw, 55vw')}<span>Quiero <em>desconectar</em> ${icon('arrow')}</span></a>
     <a href="${routes.event}">${photo('salon','(max-width:700px) max(100vw, 65svh), 62vw')}<span>Quiero <em>celebrar</em> ${icon('arrow')}</span></a>
   </div>
 </section>`
@@ -187,7 +191,9 @@ const footer = `<footer>
   </div>
 </footer>`
 export function landing(){
-  const data = JSON.stringify({gallery, slides, spaces, events}).replaceAll('<','\\u003c')
+  const keys = [...slides.map(s=>s[0]), ...events.map(e=>e[3])]
+  const dynamic = Object.fromEntries(keys.map(k=>[k,images[k]]))
+  const data = JSON.stringify({gallery, dynamic, mobileCover, slides, spaces, events}).replaceAll('<','\\u003c')
   return `${head()}
 <body>
   ${masthead}

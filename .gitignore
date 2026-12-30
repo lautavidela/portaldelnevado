@@ -5,3 +5,10 @@ node_modules/
 /.wrangler/
 Thumbs.db
 .DS_Store
+
+/referencias/
+/REVISION-FOTOGRAFICA.html
+/seleccion-fotografica.json
+/revision-local/
+__pycache__/
+/AUDITORIA-FOTOGRAFICA.md

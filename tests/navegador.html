@@ -139,7 +139,7 @@ async function test(src,width,height,scenario){
    submit()
    msg=draft()
    check(msg.includes('Visita & salón')&&msg.includes('Reunión')&&msg.includes('20/03/2099'),'con fecha')
-   check(find('.cover img').src.endsWith('copas-web.webp'),'cambio foto')
+   check(find('.cover img').src.endsWith('detalle-web.webp'),'cambio foto')
    const before=opens.length
    field('type','')
    submit()
@@ -188,7 +188,7 @@ async function test(src,width,height,scenario){
    }
    click('[data-filter=todas]')
    click('#more')
-   check(all('.mosaic button:not([hidden])').length===15,'más')
+   check(all('.mosaic button:not([hidden])').length===18,'más')
    for(const tile of all('.mosaic button')){
      tile.focus()
      tile.click()

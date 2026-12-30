@@ -24,8 +24,20 @@ figure,h3,dl,dd { margin:0 }
 .menu-contact a { display:inline-grid; align-items:center; min-height:44px }
 .progress::before { transition:width .6s var(--ease) }
 .landscape img, .room img, #occasion img, .enlargement img { position:absolute; inset:0 }
-.domos .landscape img[data-subject=piscina] { object-position:28% 65%; filter:brightness(.81) }
-.domos .landscape img[data-subject=celebrar] { object-position:67% center; filter:brightness(.76) }
+.domos .landscape img[data-subject=hero-piscina] { filter:brightness(.81) }
+.domos .landscape img[data-subject=hero-eventos] { filter:brightness(.76) }
+.domos .landscape img[data-crop],.section img[data-crop] {
+  object-position:var(--focus);
+  transform-origin:var(--focus);
+  scale:var(--scale);
+}
+@media(max-width:700px) {
+  .domos .landscape img[data-crop],.section img[data-crop] {
+    object-position:var(--focus-mobile);
+    transform-origin:var(--focus-mobile);
+    scale:var(--scale-mobile);
+  }
+}
 
 .section {
   position:relative; min-height:calc(100svh - var(--fixed)); display:grid; align-content:center;
@@ -104,7 +116,22 @@ figure,h3,dl,dd { margin:0 }
 .space-tabs button:is([aria-pressed=true],:hover)::after,.filters button:is([aria-pressed=true],:hover)::after { transform:scaleX(1) }
 #vista { display:grid; grid-template-columns:61% 1fr; gap:5.2vw; align-items:stretch }
 .room { position:relative; min-height:clamp(540px,43vw,890px); overflow:hidden }
-.room img[data-subject=escape] { object-position:86% 55% }
+.room img[data-subject=exterior] { object-position:32% 62% }
+.room img[data-subject=cocina] { object-position:68% center }
+.domos .landscape img[data-subject=escape] { object-position:50% 12% }
+@media (min-width:701px) and (max-aspect-ratio:1/1) {
+  .domos .landscape img[data-subject=escape] { object-position:100% center }
+}
+/* El agua de la segunda diapositiva queda a media altura del encuadre. */
+@media (max-width:700px) and (orientation:portrait) {
+  .domos:has(.landscape img:last-child[data-subject=hero-piscina]) .btn-row { translate:0 10svh }
+}
+@media (max-width:700px) and (orientation:portrait) and (min-height:690px) {
+  .domos:has(.landscape img:last-child[data-subject=escape]) .hero-text { top:27svh }
+  .domos:has(.landscape img:last-child[data-subject=escape])::after {
+    background:linear-gradient(#0c1f2caa, #172b381a 28%, #12273255 41%, #0c1c19b8 62%, #0d190fd9);
+  }
+}
 .room img[data-subject=interior] { object-position:center 62% }
 .details { display:flex; flex-direction:column; justify-content:center; align-items:flex-start; gap:clamp(24px,2.45vw,52px); padding-block:12px }
 .details p { margin-top:16px; max-width:39ch }
@@ -114,7 +141,7 @@ figure,h3,dl,dd { margin:0 }
 .room-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 30px }
 #comodidades { scroll-margin-top:46px }
 
-/* El punto de fuga sigue el centro de la puerta en el encuadre horizontal y vertical. */
+/* Fundido entre fotografías tomadas desde puntos de vista independientes. */
 .crossing {
   min-height:calc(100svh - var(--fixed)); isolation:isolate; overflow:clip;
   background:#142219; align-content:end; text-align:center;
@@ -122,22 +149,14 @@ figure,h3,dl,dd { margin:0 }
 .crossing::after,.banquet::after { content:""; position:absolute; inset:0; z-index:-1; pointer-events:none }
 .crossing::after { background:linear-gradient(0deg,#0b160fec,transparent 50%) }
 .approach,.threshold { position:absolute; inset:0; z-index:-2; overflow:hidden }
-.approach img { transform-origin:49% 62%; object-position:49% 62%; transition:transform 1.2s var(--ease-film) }
-.crossing.inside .approach img { transform:scale(2.55); transition-duration:2.2s }
-.threshold {
-  clip-path:polygon(47% 58%,51% 58%,53% 62%,51% 66%,47% 66%,45% 62%);
-  opacity:0; transition:clip-path .88s var(--ease-film), opacity .4s ease .43s;
-}
-.threshold img { object-position:center 61%; transform:scale(1.16); transition:transform 1.1s ease }
-.inside .threshold {
-  opacity:1; clip-path:polygon(0 -12%,100% -12%,145% 62%,100% 112%,0 112%,-45% 62%);
-  transition:clip-path 1.45s var(--ease-film) .67s,opacity .36s ease .68s;
-}
-.inside .threshold img { transform:none; transition:transform 2s var(--ease) 1.1s }
+.approach img { object-position:36% center }
+.threshold { opacity:0; transition:opacity 1.15s var(--ease-film) }
+.threshold img { object-position:44% 58% }
+.inside .threshold { opacity:1 }
 .cross-info { padding:44px var(--gutter) clamp(28px,6vh,85px) }
 .cross-info h2 { position:absolute; width:1px; height:1px; clip-path:inset(50%); overflow:hidden }
 .cross-info .disclosure { margin-top:18px }
-#inside { display:flex; gap:24px; justify-content:center; align-items:center; animation:float-in .6s var(--ease) 1.65s backwards }
+#inside { display:flex; gap:24px; justify-content:center; align-items:center; animation:float-in .6s var(--ease) .65s backwards }
 .inside #enter {
   position:absolute; top:calc(var(--fixed) + 20px); left:var(--gutter); color:var(--ink); background:#142219c7;
   font-size:15px; flex-direction:row-reverse; min-height:46px; padding-inline:20px; gap:10px;
@@ -156,9 +175,7 @@ figure,h3,dl,dd { margin:0 }
 main .leisure .mo-ph__head { display:flex; gap:12px 32px; align-items:last baseline; flex-wrap:wrap; justify-content:space-between; max-width:none }
 .leisure.is-live { align-content:start }
 .leisure h2 { font-size:clamp(52px,6.2vw,124px) }
-.leisure .mo-ph__pic:has(img+img) { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:minmax(0,1fr); gap:3px }
 .leisure:not(.is-live) .mo-ph__pic img { height:auto; width:100%; align-self:stretch }
-.leisure:not(.is-live) .mo-ph__pic:has(img+img) img { aspect-ratio:2/5; height:auto; max-height:none }
 .leisure.is-live .mo-ph__panel { width:min(31vw,540px) }
 .leisure .mo-ph__pic { background:var(--paper) }
 .leisure .mo-ph__ch p { font-size:clamp(15px,1.05vw,20px); line-height:1.45 }
@@ -193,7 +210,6 @@ main .leisure .mo-ph__head { display:flex; gap:12px 32px; align-items:last basel
 #occasion { grid-column:2; grid-row:1/3; display:grid; grid-template-rows:1fr auto auto; align-items:start; gap:18px; align-content:stretch }
 #occasion figure { position:relative; width:100%; height:100%; min-height:37vw; overflow:hidden; border-radius:50% 50% 0 0 / min(50%,21vw) min(50%,21vw) 0 0 }
 #occasion p { max-width:42ch }
-#occasion img[data-subject=ceremonia] { object-position:42% center }
 /* Galería */
 .collection { padding-block:var(--spacing) calc(var(--spacing)*.8) }
 .collection h2, .choice h2 { font-size:clamp(57px,6.5vw,134px) }
@@ -297,7 +313,7 @@ footer .brand { font-size:16px; min-height:56px }
   .table { width:85%; margin-top:12vw }
   .title-row { gap:20px; margin-bottom:24px }
   .leisure .mo-ph__head h2 { font-size:7.2vw }
-  .filters { justify-content:flex-start; gap:4px 26px }
+  .filters { gap:4px 14px; justify-content:space-between }
   .parties .wrap { grid-template-columns:1fr 1fr }
   .parties h2 { grid-column:1/-1 }
   .parties h2 em { display:inline }
@@ -310,7 +326,6 @@ footer .brand { font-size:16px; min-height:56px }
   :root { --spacing:72px; --fixed:64px }
   .nav.fixed .brand { font-size:11px }
   .nav.fixed .brand svg { width:64px }
-  .domos .landscape img[data-subject=piscina] { object-position:20% center }
   .section { min-height:auto }
   .section h2 { font-size:clamp(48px,12.8vw,78px) }
   .section p { font-size:16px }
@@ -334,9 +349,9 @@ footer .brand { font-size:16px; min-height:56px }
   .room-actions { gap:14px 24px }
   .crossing { min-height:calc(92svh - var(--fixed)) }
   .cross-info { padding-bottom:34px }
-  .crossing.inside .approach img { transform:scale(1.6) }
+  .room img[data-subject=panorama] { object-position:28% center }
   .inside #enter { top:calc(var(--fixed) + 12px); font-size:14px; min-height:44px }
-  .threshold img { object-position:58% center }
+  .threshold img { object-position:41% center }
   #inside { flex-direction:column; gap:10px }
   .leisure { --s-3:12px; --s-5:16px; --s-6:18px; --s-7:28px; --t-h3:32px }
   .leisure .mo-ph__head h2 { font-size:clamp(44px,11vw,66px); line-height:.98 }
@@ -344,9 +359,7 @@ footer .brand { font-size:16px; min-height:56px }
   main .leisure .mo-ph__head { gap:6px }
   .leisure.is-live .mo-ph__panel { width:auto; right:var(--s-3); left:var(--s-3); bottom:var(--s-3); gap:10px; padding:16px }
   .leisure .mo-ph__ch p { font-size:15px }
-  .leisure.is-live .mo-ph__pic:first-child img { object-position:21% 50% }
   .leisure.is-live .mo-ph__pic { padding-bottom:134px; background:var(--bg) }
-  .leisure:not(.is-live) .mo-ph__pic:has(img+img) img { aspect-ratio:3/5 }
   .banquet { min-height:94svh; padding-block:86px }
   .banquet::after { background:linear-gradient(90deg,#28150ccc,#35190e66) }
   .banquet h2 { font-size:clamp(53px,14vw,78px) }
@@ -362,7 +375,7 @@ footer .brand { font-size:16px; min-height:56px }
   .occasions button[aria-pressed=true] { text-decoration:underline; text-underline-offset:6px }
   #occasion { grid-area:auto }
   #occasion figure { min-height:0; height:clamp(274px,90vw,480px); border-radius:50% 50% 0 0 / 46% 46% 0 0; margin-bottom:10px }
-  .filters { gap:0 20px; margin-bottom:22px }
+  .filters { display:grid; grid-template-columns:repeat(3,auto); gap:0 8px; margin-bottom:22px }
   .mosaic { grid-template-columns:1fr 1fr; grid-auto-rows:32vw; gap:8px }
   .mosaic button[data-shape] { grid-row:span 2; grid-column:span 1 }
   .mosaic button[data-shape="0"],.mosaic button[data-shape="5"] { grid-column:span 2 }

@@ -138,10 +138,10 @@ test('el catálogo, las vistas ampliadas y los selectores están completos',()=>
   assert.equal(data.slides.length,3)
   assert.equal(data.events.length,7)
   assert.equal(data.spaces.length,4)
-  assert.equal(Object.keys(data.gallery).length,15)
+  assert.equal(Object.keys(data.gallery).length,18)
   for(const [id,entry] of Object.entries(data.gallery)){
     assert.ok(existsSync(entry.full))
-    assert.ok(existsSync('assets/escenas/'+id+'-sm.webp'))
+    assert.ok(existsSync(entry.small))
     assert.ok(html.includes('data-key="'+id+'"'))
   }
   const booking=readFileSync(routes.event,'utf8')

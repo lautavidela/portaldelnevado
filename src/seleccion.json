@@ -1,0 +1,376 @@
+{
+  "hero-piscina": {
+    "file": "hero-piscina",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 16,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1920,
+      1440
+    ]
+  },
+  "hero-eventos": {
+    "file": "hero-eventos",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1280,
+      719
+    ]
+  },
+  "presentacion-parque": {
+    "file": "presentacion-parque",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 76,
+      "y": 50,
+      "zoom": 128
+    },
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  "presentacion-05": {
+    "file": "presentacion-05",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 100,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1000,
+      1333
+    ]
+  },
+  "experiencia-piscina": {
+    "file": "experiencia-piscina",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      860,
+      645
+    ]
+  },
+  "experiencia-jacuzzi": {
+    "file": "experiencia-jacuzzi",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1000,
+      1333
+    ]
+  },
+  "experiencia-aire": {
+    "file": "experiencia-aire",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 77,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      4096,
+      975
+    ]
+  },
+  "evento-casamiento": {
+    "file": "evento-casamiento",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 74,
+      "y": 49,
+      "zoom": 100
+    },
+    "size": [
+      1280,
+      590
+    ]
+  },
+  "evento-quince": {
+    "file": "evento-quince",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      719,
+      1280
+    ]
+  },
+  "evento-cumple": {
+    "file": "evento-cumple",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  "evento-bautismo": {
+    "file": "evento-bautismo",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  "evento-capacitacion": {
+    "file": "evento-capacitacion",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1280,
+      960
+    ]
+  },
+  "evento-reunion": {
+    "file": "evento-capacitacion",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1280,
+      960
+    ]
+  },
+  "evento-empresa": {
+    "file": "evento-capacitacion",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1280,
+      960
+    ]
+  },
+  "galeria-agua-1": {
+    "file": "hero-piscina",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1920,
+      1440
+    ]
+  },
+  "galeria-parque-1": {
+    "file": "galeria-parque-1",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1280,
+      960
+    ]
+  },
+  "galeria-parque-2": {
+    "file": "galeria-parque-2",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1000,
+      1778
+    ]
+  },
+  "galeria-parque-3": {
+    "file": "galeria-parque-3",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1280,
+      960
+    ]
+  },
+  "galeria-parque-4": {
+    "file": "galeria-parque-4",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1000,
+      1333
+    ]
+  },
+  "galeria-eventos-1": {
+    "file": "galeria-eventos-1",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 58,
+      "y": 81,
+      "zoom": 100
+    },
+    "size": [
+      1000,
+      1333
+    ]
+  },
+  "galeria-eventos-2": {
+    "file": "evento-bautismo",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1440,
+      1080
+    ]
+  },
+  "galeria-eventos-3": {
+    "file": "hero-eventos",
+    "desk": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "phone": {
+      "x": 50,
+      "y": 50,
+      "zoom": 100
+    },
+    "size": [
+      1280,
+      719
+    ]
+  }
+}

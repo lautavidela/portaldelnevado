@@ -29,7 +29,7 @@ const sun = `<svg class="sun" aria-hidden="true" viewBox="0 0 128 53" fill="none
   ${Array.from({length:17}, (_,i) => `<path d="M64 19V${i%2 ? 12 : 4}" transform="rotate(${i*10-80} 64 42)"/>`).join('')}
 </svg>`
 
-import { place, gallery } from './content.mjs'
+import { place, images } from './content.mjs'
 export { icon, eagle, sun }
 export const external = 'target="_blank" rel="noopener noreferrer"'
 export const brand = href => `<a class="brand" href="${href}" aria-label="${place.name}, inicio">${eagle}<span>${place.name}</span></a>`
@@ -39,10 +39,10 @@ export const button = (href, label) => `<a class="btn btn--primary" href="${href
 const sizes = JSON.parse(read('src/sizes.json'))
 
 export function photo(key, width='100vw', path='', priority=false) {
-  const {src,alt,small:thumb} = gallery[key]
-  const [w,h] = sizes[key]
+  const {src,alt,small:thumb, size, crop} = images[key]
+  const [w,h] = size || sizes[key]
   const small = width ? `srcset="${path+thumb} 560w, ${path+src} ${w}w" sizes="${width}"` : ''
-  return `<img src="${path+src}" ${small} alt="${alt}" width="${w}" height="${h}" data-subject="${key}" ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`
+  return `<img src="${path+src}" ${small} alt="${alt}" width="${w}" height="${h}" data-subject="${key}"${crop ? ` data-crop style="${crop}"` : ''} ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`
 }
 export const moments = ['word-highlight','photo-chapters']
 export function head(form='') {

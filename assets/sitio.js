@@ -3,7 +3,8 @@
   const all = (selector, scope=document) => [...scope.querySelectorAll(selector)]
   const root = document.documentElement
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-  const {gallery, slides, spaces, events} = JSON.parse(one('#catalog').textContent)
+  const {gallery, dynamic, mobileCover, slides, spaces, events} = JSON.parse(one('#catalog').textContent)
+  const compact = matchMedia('(max-width:700px)')
   const hero = one('.hero')
   const menu = one('#menu')
   const modal = one('#photos-dialog')
@@ -44,10 +45,18 @@
   const pending = new WeakMap()
   async function show(frame,key,animate=true){
     const next = new Image()
-    next.alt = gallery[key].alt
+    const photo = dynamic[key] || gallery[key]
+    next.alt = photo.alt
+    if(photo.crop && !frame.classList.contains('enlargement')){
+      next.dataset.crop = ''
+      next.style.cssText = photo.crop
+    }
     next.dataset.subject = key
     pending.set(frame,next)
-    next.src = frame.classList.contains('enlargement') ? gallery[key].full : gallery[key].src
+    const mobile = frame.closest('.hero') && key==='escape' && compact.matches
+    if(mobile) next.alt = gallery.ocaso.alt
+    next.src = frame.classList.contains('enlargement') ? gallery[key].full
+      : mobile ? mobileCover : photo.src
     try { await next.decode() }
     catch {
       if(!next.naturalWidth){
@@ -64,6 +73,8 @@
       next.className = 'hero__bg'
       next.dataset.depth = '1'
     }
+    // Al retirar <source>, el plano saliente debe conservar su encuadre móvil.
+    if(old && frame.querySelector('source') && old.currentSrc) old.src = old.currentSrc
     frame.replaceChildren(next)
     if(!old || reduced.matches || !animate || !next.animate) return
     old.setAttribute('aria-hidden','true')
@@ -112,12 +123,20 @@
     }
   }
   controls(hero,changeScene)
+  const syncCover = () => {
+    if(slide!==0) return
+    const frame = one('.landscape')
+    if(one('source',frame)) one('img',frame).alt = gallery[compact.matches?'ocaso':'escape'].alt
+    else show(frame,'escape',false)
+  }
+  syncCover()
+  compact.addEventListener('change',syncCover)
   window.addEventListener('load', async () => {
     if(navigator.connection?.saveData) return
     for(const [key] of slides.slice(1)){
       const img=new Image()
       img.fetchPriority='low'
-      img.src=gallery[key].src
+      img.src=dynamic[key].src
       await img.decode().catch(()=>{})
     }
   })

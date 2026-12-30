@@ -38,4 +38,4 @@ Para los dos controles internos de navegador hace falta servir la raíz en otra 
 | [Interacciones](assets/sitio.js) y [calendario](assets/consulta.js) | Galería, menú, recorrido, mensajes y fechas en hora de Mendoza |
 | [Tarjeta](src/compartir.html) | Composición de marca para exportar a `assets/compartir/portal.png` a 1200 × 630 px |
 
-Las imágenes actuales son recreaciones. Consultá [inventario y procedencia](docs/recursos.md) y [mapa de sustitución](docs/auditoria.md#e-material-audiovisual-pendiente-de-reemplazo). La documentación histórica de diseño, los ZIP y [archivos de la etapa inicial](docs/archivo/) quedan fuera del sitio. Los informes previos de pruebas y las capturas antiguas documentan las etapas anteriores.
+El catálogo usa fotografías reales. Consultá el [inventario y la procedencia](docs/recursos.md). La documentación histórica de diseño, los ZIP y [archivos de la etapa inicial](docs/archivo/) quedan fuera del sitio. Los informes previos de pruebas y las capturas antiguas documentan las etapas anteriores.

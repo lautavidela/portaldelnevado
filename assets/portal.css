@@ -145,7 +145,7 @@ h1 { font-size:clamp(80px,9.7vw,214px); line-height:.99; font-weight:400; hyphen
 /* Panorámica */
 .domos::after {
   content:""; position:absolute; inset:0; z-index:0; pointer-events:none;
-  background:linear-gradient(180deg,rgba(9,28,40,.58),rgba(12,33,46,.55) 40%,rgba(24,36,33,.09) 62%,rgba(18,24,12,.12) 73%,rgba(9,17,13,.72));
+  background:linear-gradient(180deg,rgba(9,28,40,.58),rgba(12,33,46,.67) 42%,rgba(24,36,33,.09) 62%,rgba(18,24,12,.12) 73%,rgba(9,17,13,.72));
 }
 .domos .landscape img { object-position:50% 63% }
 .domos > .wrap { padding-block:calc(var(--bar) + 18px + env(safe-area-inset-top)) 30svh }

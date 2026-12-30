@@ -1,4 +1,4 @@
-import {place,contact,routes,events,otherEvent,gallery} from './content.mjs'
+import {place,contact,routes,formEvents,otherEvent,images} from './content.mjs'
 import {head,brand,icon,photo} from './layout.mjs'
 
 const count = (id,label,min,value) => `<label>${label}
@@ -29,7 +29,7 @@ const stay = `<fieldset id="calendar">
 const party = `<label>Tipo de evento
   <select name="type" required>
     <option value="">Elegí el tipo de evento</option>
-    ${[...events,otherEvent].map(([slug,,label,key])=>`<option value="${slug}" data-src="../${gallery[key].src}" data-alt="${gallery[key].alt}">${label}</option>`).join('')}
+    ${[...formEvents,otherEvent].map(([slug,,label,key])=>`<option value="${slug}" data-src="../${images[key].src}" data-alt="${images[key].alt}">${label}</option>`).join('')}
   </select>
 </label>
 <div class="event-info">
@@ -39,7 +39,7 @@ const party = `<label>Tipo de evento
 
 export function formPage(isStay){
   const page=isStay?'estadia':'salon'
-  const cover=isStay?'escape':'celebrar'
+  const cover=isStay?'ocaso':'salon'
   const back=isStay?'domos':'eventos'
   const note=isStay?place.stayNote:place.eventNote
   return `${head(page)}

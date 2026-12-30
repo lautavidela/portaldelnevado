@@ -20,18 +20,12 @@ for(const f of files){
   total+=contents.length
   assert.ok(contents.length>0 && contents.length<=25*1024**2,f)
   if(f.endsWith('.webp')){
-    // Comparación de todos los bloques de imagen con los originales, sin depender de un códec.
-    const original=readFileSync(f)
-    assert.equal(contents.length,original.length)
+    assert.deepEqual(contents,readFileSync(f),f)
     for(let p=12;p+8<=contents.length;){
-      const length=original.readUInt32LE(p+4)
-      const end=p+8+length
-      if(original.toString('ascii',p,p+4)==='XMP '){
-        const xml=contents.toString('utf8',p+8,end)
-        assert.doesNotMatch(xml,forbidden,f)
-        assert.match(xml,/Recreación digital generada con inteligencia artificial/,f)
-      }else assert.ok(contents.subarray(p,end).equals(original.subarray(p,end)),f)
-      p=end+length%2
+      const length=contents.readUInt32LE(p+4)
+      const tag=contents.toString('ascii',p,p+4)
+      assert.ok(!['EXIF','XMP '].includes(tag),'Metadatos privados en '+f)
+      p+=8+length+length%2
     }
     continue
   }
