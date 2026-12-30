@@ -66,9 +66,6 @@ const otherPhotos = {
   'hero-eventos': photos['galeria-eventos-3'][0],
   'presentacion-parque': 'Arcoíris sobre el parque y los sauces',
   'presentacion-05': 'Jacuzzi y escalones de madera frente al parque',
-  'experiencia-piscina': 'Piscina circular elevada con el parque y el molino de fondo',
-  'experiencia-jacuzzi': 'Vista en diagonal del jacuzzi sobre el deck',
-  'experiencia-aire': 'Vista panorámica del parque, los senderos y los domos',
   'evento-casamiento': 'Patio iluminado con guirnaldas y sillones blancos',
   'evento-quince': 'Mesas bajo luces azules en el salón decorado',
   'evento-cumple': photos['galeria-eventos-1'][0],
@@ -85,7 +82,7 @@ function image(key,alt,groups) {
   return {
     alt, src:base+'-web.webp',
     // Solo las fotos con srcset o mosaico necesitan miniatura.
-    ...((groups || key==='salon' || key==='evento-casamiento' || key.startsWith('presentacion-') || key.startsWith('experiencia-')) && {small:base+'-sm.webp'}),
+    ...((groups || key==='salon' || key==='evento-casamiento' || key.startsWith('presentacion-')) && {small:base+'-sm.webp'}),
     ...(pick && {size:pick.size, crop:frame(pick.desk,'')+';'+frame(pick.phone,'-mobile')}),
     ...(groups && {groups:groups.split(' '), kind:'Portal del Nevado', full:base+'.webp'}),
   }
@@ -103,11 +100,26 @@ export const spaces = [
   ['Cocina','cocina','Tu primera mañana','Prepará el mate en la cocina del domo y elegí dónde tomarlo, junto a la ventana o afuera, con los pies en el pasto.'],
   ['Entorno','panorama','Más allá de la puerta','Salí a caminar por el parque, buscá la sombra de los árboles o acercate a la piscina. Preguntanos qué incluye tu estadía.'],
 ]
-export const chapters = [
-  ['La piscina',['experiencia-piscina'],'Subí los escalones del deck para disfrutar del agua. Consultanos por las fechas de la temporada.'],
-  ['Jacuzzi y minipiscina',['experiencia-jacuzzi'],'Después de una caminata, disfrutá del jacuzzi o de la minipiscina japonesa de madera. Consultanos por su uso.'],
-  ['Al aire libre',['experiencia-aire'],'Mesas de madera, pérgolas y un sector de parrilla para alargar la sobremesa a la sombra.'],
-]
+// Datos de la ficha de Google al 30/12/2026. Actualizar promedio y total a mano,
+// siempre por separado de los extractos seleccionados para el libro de visitas.
+export const reviews = {
+  url:'https://www.google.com/maps/place/Portal+Del+Nevado+General+Alvear+Mendoza/@-34.9614125,-67.7078669,16z/data=!4m11!3m10!1s0x967817539f56e0b3:0xf0b16a6c3d71210c!5m2!4m1!1i2!8m2!3d-34.9614125!4d-67.7048047!9m1!1b1!16s%2Fg%2F11smb41c8l',
+  average:4.8,
+  total:66,
+  selection:[
+    ['Clara F.',5,'Ideal para despertarte y abrir las cortinas con unos matecitos en la cama y una vista re linda.'],
+    ['Diego C.',5,'Hermoso espacio, fuimos al casamiento de nuestros primos, viajamos más de 1000 km y el lugar realmente soñado...'],
+    ['María José F.',5,'Hermoso lugar, todo absolutamente impecable, soñado! La atención es espectacular y está totalmente equipado para tener una estadía perfecta'],
+    ['Myriam S.',5,'Si necesitas naturaleza, tranquilidad, paz y una atención personalizada, no lo dudes, este es el lugar.'],
+    ['Delfina C.',5,'Hermoso lugar, súper cómodos los domos y muy buena atención de sus dueños. Volvería muchas veces'],
+    ['Valentina N.',5,'Excelente lugar y atención 😍 super recomendable! Volveremos...'],
+    ['Adriana P.',5,'Espectacular! Los dueños siempre atentos y generosos.'],
+    ['Macarena M.',5,'Increíble , la atención es muy buena , el lugar hermoso. Muy felices de hospedarnos acá.'],
+    ['Nelly L.',5,'Hermosísimo!!! El lugar, el parquizado, la pileta y la calidez del dueño, todo un 10'],
+    ['Yamila S.',5,'Todo muy muy bello !!! Excelente lugar !!!'],
+    ['Jaquelina B.',5,'Excelente todoo.....el sueño un lugar para. No olvidar...'],
+  ],
+}
 export const formEvents = [
   ['casamiento','Casamientos','Casamiento','salon','¿Imaginás la ceremonia en el parque y el brindis en el salón? Contanos cómo te gustaría festejar.'],
   ['quince','Fiestas de 15','Fiesta de 15','detalle','Elegí una fecha para tus quince y coordiná una visita al salón con tu familia.'],

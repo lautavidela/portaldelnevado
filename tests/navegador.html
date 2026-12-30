@@ -63,6 +63,7 @@ async function test(src,width,height,scenario){
    const external=a.origin!==w.location.origin
    if(external){
      check(['https://maps.app.goo.gl/VaCGqZ18xbXiaKGYA','https://www.instagram.com/portaldelnevado/','tel:+5492625668100'].includes(a.href)||
+       (a.origin==='https://www.google.com'&&a.pathname.includes('0xf0b16a6c3d71210c')&&a.pathname.includes('!9m1!1b1'))||
        (a.origin+a.pathname==='https://wa.me/5492625668100'&&new URL(a.href).searchParams.has('text')),'externo '+a.href)
      continue
    }
@@ -233,15 +234,37 @@ async function test(src,width,height,scenario){
  }else{
    scroll('#experiencia')
    await delay(300)
-   check(find('.mo-ph__pic img').naturalWidth>0,'primera foto')
-   const section=find('#experiencia')
-   if(section.classList.contains('is-live')){
-     for(let i=0;i<3;i++){
-       w.scrollTo(0,section.offsetTop+i*w.innerHeight)
-       await delay(220)
-       check(find('.mo-ph__count').textContent.startsWith('0'+(i+1)),'capítulo '+i)
-     }
+   const book=find('#experiencia')
+   const pages=all('.book-pages figure')
+   const next=find('.book [rel=next]')
+   const visible=()=>all('.book-pages figure').filter(el=>w.getComputedStyle(el).visibility==='visible')
+   const current=()=>Number(find('.book .count').firstChild.nodeValue)
+   check(book.previousElementSibling.id==='recorrido'&&book.nextElementSibling.id==='eventos','ubicación')
+   check(!book.querySelector('img')&&find('.book-score').textContent==='4,8 de 5','promedio sin foto')
+   check(find('.book-average p').textContent==='66 opiniones en Google','total de Google')
+   check(pages.length===11&&current()===1&&visible()[0]===pages[0],'primera reseña')
+   check(find('.book-row a').target==='_blank'&&find('.book-row a').relList.contains('noopener'),'enlace de Google')
+   check(next.offsetHeight>=44&&next.offsetWidth>=44,'tamaño táctil')
+   const top=next.getBoundingClientRect().top
+   for(const [i,page] of pages.entries()){
+     check(visible().length===1&&visible()[0]===page&&page.getAttribute('aria-hidden')==='false','visibilidad '+i)
+     check(current()===i+1&&Math.abs(next.getBoundingClientRect().top-top)<1,'posición '+i)
+     next.click()
    }
+   check(current()===1,'vuelta al inicio')
+   click('.book [rel=prev]')
+   check(current()===pages.length,'última reseña')
+   next.focus({preventScroll:true})
+   key('ArrowRight',next)
+   check(current()===1&&d.activeElement===next,'teclado y foco')
+   key('ArrowLeft',next)
+   check(current()===pages.length,'teclado inverso')
+   for(const [type,x] of [['touchstart',220],['touchend',60]]){
+     const event=new w.Event(type,{bubbles:true})
+     event.touches=event.changedTouches=[{clientX:x,clientY:125}]
+     book.dispatchEvent(event)
+   }
+   check(current()===1&&find('.hero .btn').hash==='#domos','deslizamiento independiente')
  }
  await delay(650)
  check(d.documentElement.scrollWidth<=w.innerWidth,'desborde al cambiar')
@@ -251,7 +274,7 @@ async function test(src,width,height,scenario){
 }
 for(const args of [
  ['reservar/',390,850,'estadia'],['eventos/?tipo=quince',360,850,'evento'],['',390,850,'landing'],
- ['',760,650,'puerta'],['',380,650,'piscina']
+ ['',760,650,'puerta'],['',380,650,'resenas']
 ])test(...args).catch(e=>{errors.push(args[3]+': '+e.message);report()})
 </script>
 </html>

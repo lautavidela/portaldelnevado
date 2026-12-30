@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import test from 'node:test'
 import {readFileSync,existsSync,statSync} from 'node:fs'
 import {resolve,dirname} from 'node:path'
-import {place, gallery, events, routes, contact} from '../src/content.mjs'
+import {place, gallery, events, routes, contact, reviews} from '../src/content.mjs'
 import {metadata, publicOrigin, searchFiles} from '../src/seo.mjs'
 import api from '../assets/consulta.js'
 const {todayIn, nights, dateError, monthAt, addDays, toWhatsApp} = api
@@ -74,14 +74,14 @@ test('las rutas finales, las anclas y los recursos se resuelven localmente',()=>
 test('las copias locales de los módulos para disco coinciden con las fuentes',()=>{
   const html=readFileSync(routes.home,'utf8')
   const modules=[...html.matchAll(/data:text\/javascript;base64,([A-Za-z0-9+/=]+)/g)]
-  const names=['lib','word-highlight/moment','photo-chapters/moment']
+  const names=['lib','word-highlight/moment']
   if(existsSync('robots.txt')){
     assert.equal(modules.length,0)
     for(const name of names) assert.ok(existsSync('assets/moments/'+name+'.js'))
     for(const file of ['motion/motion','moments/moments']) assert.ok(html.includes(`type="module" src="assets/${file}.js"`))
     return
   }
-  assert.equal(modules.length,3)
+  assert.equal(modules.length,names.length)
   for(const [i,name] of names.entries()){
     assert.deepEqual(Buffer.from(modules[i][1],'base64'),readFileSync('assets/moments/'+name+'.js'))
   }
@@ -107,8 +107,30 @@ test('contactos, consultas y marca',()=>{
     assert.ok(page.includes(place.notice))
     for(const [,href] of page.matchAll(/href="(https?:[^"]+)"/g)){
       if(href.startsWith('https://wa.me/')) assert.equal(href,contact(file===routes.stay?'stay':file===routes.event?'event':'general'))
-      else assert.ok([place.instagram,place.maps].includes(href)||page.includes('rel="canonical" href="'+href+'"'))
+      else assert.ok([place.instagram,place.maps,reviews.url].includes(href)||page.includes('rel="canonical" href="'+href+'"'))
     }
+  }
+})
+
+test('el libro de visitas separa la valoración de Google de las reseñas seleccionadas',()=>{
+  const html=readFileSync(routes.home,'utf8')
+  const book=html.match(/<section [^>]*id="experiencia"[^>]*>[\s\S]*?<\/section>/)?.[0]
+  assert.ok(book && book.includes('Libro de <em>visitas</em>'))
+  assert.doesNotMatch(book,/<img\b/)
+  assert.doesNotMatch(html,/photo-chapters|El placer de/)
+  assert.ok(book.includes(`<span>${reviews.average.toLocaleString('es-AR')}</span> de 5`))
+  assert.ok(book.includes(`${reviews.total} opiniones en Google`))
+  assert.ok(book.includes(`href="${reviews.url}"`))
+  assert.equal(new URL(reviews.url).origin,'https://www.google.com')
+  assert.match(reviews.url,/0xf0b16a6c3d71210c.*!9m1!1b1/)
+  const pages=[...book.matchAll(/<figure [^>]*>[\s\S]*?<\/figure>/g)]
+  assert.equal(pages.length,reviews.selection.length)
+  assert.equal(pages.filter(([page])=>page.includes('aria-hidden="false"')).length,1)
+  for(const [i,[author,stars,quote]] of reviews.selection.entries()){
+    const [page]=pages[i]
+    assert.ok(page.includes(`<span>${author}</span>`))
+    assert.ok(page.includes(`aria-label="${stars} de 5 estrellas"`))
+    assert.ok(page.includes(`<blockquote>“${quote}”</blockquote>`))
   }
 })
 

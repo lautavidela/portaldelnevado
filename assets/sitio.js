@@ -113,7 +113,7 @@
     const count=one('.count',hero)
     count.firstChild.nodeValue='0'+(slide+1)
     count.setAttribute('aria-label',`Escena ${slide+1} de ${slides.length}`)
-    one('.progress').style.setProperty('--step',slide+1)
+    one('.progress',hero).style.setProperty('--step',slide+1)
     const cta=one('.btn',hero)
     cta.firstChild.nodeValue=label+' '
     cta.href=anchor
@@ -141,15 +141,20 @@
     }
   })
 
-  // El recorte de las fotos superpuestas puede retrasar la carga nativa hasta la transición.
-  const leisure=one('#experiencia')
-  if('IntersectionObserver' in window){
-    const prepare=new IntersectionObserver(entries=>{
-      if(!entries.some(entry=>entry.isIntersecting)) return
-      all('img',leisure).forEach(img=>{img.loading='eager'})
-      prepare.disconnect()
-    },{rootMargin:'100% 0px'})
-    prepare.observe(leisure)
+  const book=one('.book')
+  const pages=all('.book-pages figure',book)
+  const reviewControls=one('.compare',book)
+  let page=0
+  function changeReview(step){
+    pages[page].setAttribute('aria-hidden','true')
+    page=(page+step+pages.length)%pages.length
+    pages[page].setAttribute('aria-hidden','false')
+    one('.count',book).firstChild.nodeValue=String(page+1).padStart(2,'0')
+    one('.progress',book).style.setProperty('--step',page+1)
+  }
+  if(pages.length>1){
+    controls(book,changeReview)
+    reviewControls.hidden=false
   }
 
   const fine=matchMedia('(hover:hover) and (pointer:fine)')
@@ -256,6 +261,7 @@
     const delta=e.key==='ArrowLeft'?-1:e.key==='ArrowRight'?1:0
     if(!delta) return
     if(modal.open) changePhoto(delta)
+    else if(reviewControls.contains(document.activeElement)) changeReview(delta)
     else if(hero.contains(document.activeElement) || (document.activeElement===document.body && hero.getBoundingClientRect().bottom>innerHeight/2)) changeScene(delta)
     else return
     e.preventDefault()

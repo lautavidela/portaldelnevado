@@ -44,7 +44,7 @@ export function photo(key, width='100vw', path='', priority=false) {
   const small = width ? `srcset="${path+thumb} 560w, ${path+src} ${w}w" sizes="${width}"` : ''
   return `<img src="${path+src}" ${small} alt="${alt}" width="${w}" height="${h}" data-subject="${key}"${crop ? ` data-crop style="${crop}"` : ''} ${priority?'fetchpriority="high"':'loading="lazy" decoding="async"'}>`
 }
-export const moments = ['word-highlight','photo-chapters']
+export const moments = ['word-highlight']
 export function head(form='') {
   const prefix = form ? '../assets/' : 'assets/'
   const css = ['portal', ...(form ? ['consulta'] : ['motion/motion',...moments.map(k=>'moments/'+k+'/moment'),'sitio'])]

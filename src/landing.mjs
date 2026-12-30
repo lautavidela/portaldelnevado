@@ -1,4 +1,4 @@
-import {place, contact, navigation, routes, services, filters, gallery, images, mobileCover, slides, spaces, chapters, events} from './content.mjs'
+import {place, contact, navigation, routes, services, filters, gallery, images, mobileCover, slides, spaces, reviews, events} from './content.mjs'
 import {head, icon, external, brand, button, link, eagle, sun, photo, choreography} from './layout.mjs'
 
 // Cada copia del sello tiene su propia referencia SVG en el documento.
@@ -91,15 +91,44 @@ const portal = `<section class="section crossing" id="recorrido" aria-labelledby
   <noscript>${link(routes.stay,'Consultá disponibilidad')}</noscript>
 </section>`
 
-const experience = `<section class="section paper leisure" data-moment="photo-chapters" id="experiencia" aria-labelledby="pause">
-  <div class="wrap mo-ph">
-    <div class="mo-ph__head"><h2 id="pause">El placer de <em>no hacer nada</em></h2>${link(routes.stay,'Consultá tu estadía')}</div>
-    <ol class="mo-ph__list">${chapters.map(([label,keys,copy])=>`
-      <li class="mo-ph__ch">
-        <figure class="mo-ph__pic">${photo(keys[0], '(max-width:700px) max(90vw, 90svh), 90vw')}</figure>
-        <h3>${label}</h3><p>${copy}</p>
-      </li>`).join('')}
-    </ol>
+const escapeText = text => text.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const score = value => value.toLocaleString('es-AR')
+// El promedio define la tira de estrellas que reutilizan las valoraciones individuales.
+const starRow = Array.from({length:5},(_,i)=>`<path transform="translate(${i*24+2})" d="M10 0l3 6.6 7 1-5.1 5 1.2 7L10 16.2l-6.1 3.4 1.2-7-5.1-5 7-1Z"/>`).join('')
+function stars(value,summary=false){
+  const label = summary ? 'aria-hidden="true"' : `role="img" aria-label="${score(value)} de 5 estrellas"`
+  const defs = summary ? `<defs><g id="estrellas">${starRow}</g></defs>` : ''
+  return `<svg class="stars" viewBox="0 0 120 20" fill="currentColor" ${label}>${defs}
+    <use href="#estrellas" opacity=".25"/>
+    <svg width="${value*24}" height="20" overflow="hidden"><use href="#estrellas"/></svg>
+  </svg>`
+}
+const selected = reviews.selection.length
+const experience = `<section class="section paper book" id="experiencia" aria-labelledby="visits">
+  <div class="wrap">
+    <div class="book-average">
+      ${sun}
+      <div class="book-score"><span>${score(reviews.average)}</span> de 5</div>
+      ${stars(reviews.average,true)}
+      <p>${reviews.total} opiniones en Google</p>
+    </div>
+    <div class="book-copy">
+      <h2 id="visits">Libro de <em>visitas</em></h2>
+      <div class="book-pages" aria-live="polite" aria-atomic="true">
+        ${reviews.selection.map(([author,value,quote],i)=>`<figure aria-hidden="${i!==0}" aria-label="Reseña ${i+1} de ${selected} seleccionadas">
+          <blockquote>“${escapeText(quote)}”</blockquote>
+          <figcaption><span>${escapeText(author)}</span>${stars(value)}</figcaption>
+        </figure>`).join('\n        ')}
+      </div>
+      <div class="book-row">
+        <div class="compare" role="group" aria-label="Recorrer reseñas seleccionadas" hidden>
+          <span class="count" aria-hidden="true">01<span class="progress" style="--step:1;--total:${selected}"></span>${String(selected).padStart(2,'0')}</span>
+          ${arrows('Reseña')}
+        </div>
+        ${link(reviews.url,'Ver reseñas en Google Maps',external)}
+      </div>
+      ${link(routes.stay,'Consultá tu estadía')}
+    </div>
   </div>
 </section>`
 
